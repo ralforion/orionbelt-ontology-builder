@@ -267,7 +267,8 @@ async def sparql_query(
     ``_:label``, a number a JSON number, an xsd:boolean a JSON boolean, a plain
     string a JSON string, and an unbound variable null. A language-tagged
     literal is ``{"value", "lang"}`` and any other typed literal
-    ``{"value", "datatype"}``."""
+    ``{"value", "datatype"}``, as is a number a JSON number would change (a
+    decimal to 28 places, say) or one that is not valid for its datatype."""
     return await _call(
         "POST",
         "/sparql",

@@ -66,6 +66,7 @@ import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from decimal import Decimal
+from functools import cached_property
 from math import isfinite, prod
 from typing import Any, cast
 
@@ -443,35 +444,65 @@ def format_term(term: Node | None, prefixes: list[tuple[str, str]]) -> str:
     return "" if term is None else str(term)
 
 
-#: A whole number this large does not fit a numeric table column (64 bits),
-#: so its column is shown as text rather than rounded.
+#: A whole number this large does not fit a numeric table column (64 bits).
 _TABLE_INT_LIMIT = 2**63
+#: Every whole number up to this size, inclusive, is a float exactly. A column
+#: that also holds fractions turns its whole numbers into floats.
+_FLOAT_EXACT_INT = 2**53
+
+
+def _well_typed(term: Literal) -> bool:
+    """Whether a literal's text is valid for its datatype.
+
+    rdflib says so only for a literal it built from text, such as one parsed
+    from the ontology. One a query builds or copies (a count, a ``VALUES``
+    entry) has ``ill_typed`` None, so its text is checked here.
+    """
+    if term.ill_typed is None and term.datatype is not None:
+        term = Literal(str(term), datatype=term.datatype)
+    return not term.ill_typed
 
 
 def term_number(term: Node | None) -> int | float | None:
-    """A numeric literal's value as a Python number: an int for the integer
-    types, a float for decimal, float and double. None for any other term, for
-    an ill-typed number, and for NaN and the infinities, which neither a JSON
-    number nor a numeric column can hold."""
-    if not isinstance(term, Literal):
+    """A numeric literal's value as a Python number that is exactly that
+    value: an int for the integer types, and a float for float, double and a
+    decimal that a float holds (``2.50``, ``0.1``).
+
+    None for any other term, and for the numbers that would be shown as
+    another value: an ill-typed one (``"128"^^xsd:byte``), NaN and the
+    infinities, and a decimal no float is, such as ``9007199254740993.0`` or a
+    division to 28 places.
+    """
+    if not isinstance(term, Literal) or not _well_typed(term):
         return None
     value = term.value
     # An exact type test: xsd:boolean values are bools, and bool is an int.
     if type(value) is int:
         return value
-    if type(value) in (float, Decimal):
+    if type(value) is float:
+        return value if isfinite(value) else None
+    if type(value) is Decimal and value.is_finite():
         number = float(value)
-        return number if isfinite(number) else None
+        # The float's shortest text is what JSON and the table show, so it has
+        # to be the same number as the decimal.
+        return number if Decimal(repr(number)) == value else None
     return None
 
 
-def _table_number(term: Node | None) -> int | float | None:
-    """:func:`term_number`, or None for a whole number too large for a numeric
-    table column."""
-    number = term_number(term)
-    if type(number) is int and abs(number) >= _TABLE_INT_LIMIT:
-        return None
-    return number
+def _numeric_column(
+    cells: list[Node | None], numbers: list[int | float | None]
+) -> bool:
+    """Whether a column can be shown as numbers without changing one: each
+    bound cell is a number, and the column's type holds every one exactly (64
+    bits for whole numbers alone, a float for each once the column also holds
+    a fraction)."""
+    values = [n for term, n in zip(cells, numbers, strict=True) if term is not None]
+    if not values or None in values:
+        return False
+    whole = [n for n in values if type(n) is int]
+    if len(whole) == len(values):
+        return all(abs(n) < _TABLE_INT_LIMIT for n in whole)
+    return all(abs(n) <= _FLOAT_EXACT_INT for n in whole)
 
 
 def json_cell(term: Node | None) -> Any:
@@ -479,10 +510,11 @@ def json_cell(term: Node | None) -> Any:
     the text of a cell to use it.
 
     An IRI is its full text and a blank node ``_:label``. A number is a JSON
-    number, an ``xsd:boolean`` a JSON boolean, and a plain or ``xsd:string``
-    literal a JSON string. A literal with a language tag is ``{"value",
-    "lang"}``, and any other literal (a date, say, or an ill-typed number)
-    ``{"value", "datatype"}`` with the datatype's full IRI. Unbound is null.
+    number (see :func:`term_number`), an ``xsd:boolean`` a JSON boolean, and
+    a plain or ``xsd:string`` literal a JSON string. A literal with a language
+    tag is ``{"value", "lang"}``, and any other literal ``{"value",
+    "datatype"}`` with the datatype's full IRI: a date, say, an ill-typed
+    value, or a decimal no JSON number holds exactly. Unbound is null.
     """
     if term is None:
         return None
@@ -497,7 +529,7 @@ def json_cell(term: Node | None) -> Any:
     number = term_number(term)
     if number is not None:
         return number
-    if term.datatype == XSD.boolean and not term.ill_typed:
+    if term.datatype == XSD.boolean and _well_typed(term):
         return bool(term.value)
     return {"value": str(term), "datatype": str(term.datatype)}
 
@@ -511,6 +543,10 @@ def csv_cell(term: Node | None) -> str:
     if isinstance(term, BNode):
         return f"_:{term}"
     return str(term)
+
+
+#: A cell of the page's table: a number, display text, or None for unbound.
+TableCell = str | int | float | None
 
 
 def sorted_prefixes(graph: Graph) -> list[tuple[str, str]]:
@@ -558,6 +594,13 @@ class QueryResult:
     def row_count(self) -> int:
         return len(self.rows)
 
+    @cached_property
+    def table(self) -> dict[str, list[TableCell]]:
+        """:func:`table_columns`, worked out once: the page draws a result it
+        keeps again on every rerun, and at the row cap this takes a third of a
+        second."""
+        return table_columns(self)
+
     @property
     def row_uris(self) -> list[list[str]]:
         """The URIs each row names, in column order and once each, for showing
@@ -570,26 +613,20 @@ def _uris_in(terms) -> list[str]:
     return list(dict.fromkeys(str(t) for t in terms if isinstance(t, URIRef)))
 
 
-#: A cell of the page's table: a number, display text, or None for unbound.
-TableCell = str | int | float | None
-
-
 def table_columns(result: QueryResult) -> dict[str, list[TableCell]]:
     """The result's columns for the page's table, by name.
 
-    A column whose bound values are all numbers holds numbers, so it sorts and
-    aligns as one; any other column holds :func:`format_term`'s text. An
-    unbound cell is None, which the table shows apart from an empty string.
+    A column of numbers holds numbers, so it sorts and aligns as one, unless
+    showing it that way would change one of them (see :func:`_numeric_column`);
+    any other column holds :func:`format_term`'s text. An unbound cell is
+    None, which the table shows apart from an empty string.
     """
     table: dict[str, list[TableCell]] = {}
     for i, name in enumerate(result.columns):
         cells = [row[i] for row in result.rows]
-        numbers: list[TableCell] = [_table_number(term) for term in cells]
-        if any(term is not None for term in cells) and all(
-            (term is None) == (number is None)
-            for term, number in zip(cells, numbers, strict=True)
-        ):
-            table[name] = numbers
+        numbers: list[int | float | None] = [term_number(term) for term in cells]
+        if _numeric_column(cells, numbers):
+            table[name] = list(numbers)
         else:
             table[name] = [
                 None if term is None else format_term(term, result.prefixes)

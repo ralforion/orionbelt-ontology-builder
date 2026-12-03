@@ -110,6 +110,9 @@ def test_sparql_cells_are_typed_json(client):
         return response.json()["rows"]
 
     assert rows("SELECT (COUNT(?c) AS ?n) WHERE { ?c a owl:Class }") == [[3]]
+    assert rows('SELECT ?v WHERE { VALUES ?v { "sNaN"^^xsd:decimal } }') == [
+        [{"value": "sNaN", "datatype": "http://www.w3.org/2001/XMLSchema#decimal"}]
+    ]
     assert rows(
         "SELECT ?c ?label ?comment WHERE { ?c a owl:Class OPTIONAL { ?c "
         "rdfs:label ?label } OPTIONAL { ?c rdfs:comment ?comment } } ORDER BY ?c"

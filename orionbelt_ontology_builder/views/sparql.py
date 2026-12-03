@@ -522,10 +522,11 @@ def _render_select_result(result: sparql.QueryResult) -> None:
         return
     # pd.array gives each column a nullable type, so a column of numbers stays
     # numeric with an unbound cell in it rather than turning into floats.
-    table = sparql.table_columns(result)
     with sized_table():
         st.dataframe(
-            pd.DataFrame({name: pd.array(cells) for name, cells in table.items()}),
+            pd.DataFrame(
+                {name: pd.array(cells) for name, cells in result.table.items()}
+            ),
             use_container_width=True,
             hide_index=True,
         )

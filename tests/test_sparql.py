@@ -419,6 +419,7 @@ def test_a_count_is_a_number():
         _cartesian_graph(42), "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }"
     )
     assert sparql.table_columns(result) == {"n": [42]}
+    assert result.table == {"n": [42]}, "the page's copy, worked out once"
     assert sparql.json_cell(result.rows[0][0]) == 42
 
 
@@ -449,6 +450,37 @@ def test_a_column_that_is_not_all_numbers_stays_text(om):
     assert sparql.table_columns(mixed) == {"v": ["5", "five", str(2**70)]}
 
 
+def _table(query):
+    return sparql.table_columns(sparql.run_query(Graph(), query))
+
+
+def test_a_column_is_numeric_only_if_no_number_in_it_changes():
+    """A whole number alone keeps 64 bits, but beside a fraction the column
+    becomes floats, which hold whole numbers exactly only up to 2**53."""
+    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740993 } }") == {
+        "v": [9007199254740993]
+    }
+    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740992 2.5 } }") == {
+        "v": [9007199254740992, 2.5]
+    }
+    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740993 2.5 } }") == {
+        "v": ["9007199254740993", "2.5"]
+    }
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "9007199254740993.0",  # no float is this decimal
+        '"sNaN"^^xsd:decimal',  # float() raises on it
+        '"128"^^xsd:byte',  # ill-typed: out of the byte range
+    ],
+)
+def test_a_number_the_table_would_change_is_shown_as_text(value):
+    table = _table(f"SELECT ?v WHERE {{ VALUES ?v {{ {value} 1 }} }}")
+    assert table["v"][1] == "1", "the column is text"
+
+
 @pytest.mark.parametrize(
     ("term", "expected"),
     [
@@ -461,6 +493,7 @@ def test_a_column_that_is_not_all_numbers_stays_text(om):
         (Literal(42), 42),
         (Literal("007", datatype=XSD.int), 7),
         (Literal("2.50", datatype=XSD.decimal), 2.5),
+        (Literal("0.1", datatype=XSD.decimal), 0.1),
         (Literal("1e3", datatype=XSD.double), 1000.0),
         (Literal(True), True),
         (Literal("0", datatype=XSD.boolean), False),
@@ -477,6 +510,30 @@ def test_a_column_that_is_not_all_numbers_stays_text(om):
             Literal("many", datatype=XSD.integer),
             {"value": "many", "datatype": str(XSD.integer)},
         ),
+        # In the lexical space of xsd:integer, outside the value space of
+        # xsd:byte: a Python int all the same.
+        (
+            Literal("128", datatype=XSD.byte),
+            {"value": "128", "datatype": str(XSD.byte)},
+        ),
+        # No float is these, so a JSON number would be another value.
+        (
+            Literal("9007199254740993.0", datatype=XSD.decimal),
+            {"value": "9007199254740993.0", "datatype": str(XSD.decimal)},
+        ),
+        (
+            Literal("1.333333333333333333333333333", datatype=XSD.decimal),
+            {"value": "1.333333333333333333333333333", "datatype": str(XSD.decimal)},
+        ),
+        # Python's Decimal reads these; float() refuses the signaling one.
+        (
+            Literal("sNaN", datatype=XSD.decimal),
+            {"value": "sNaN", "datatype": str(XSD.decimal)},
+        ),
+        (
+            Literal("NaN", datatype=XSD.decimal),
+            {"value": "NaN", "datatype": str(XSD.decimal)},
+        ),
     ],
 )
 def test_json_cells_are_typed(term, expected):
@@ -485,6 +542,19 @@ def test_json_cells_are_typed(term, expected):
     cell = sparql.json_cell(term)
     assert cell == expected
     assert type(cell) is type(expected)
+
+
+def test_an_ill_typed_value_a_query_wrote_keeps_its_datatype():
+    """rdflib checks a literal only when it builds it from text: one a query
+    writes has ``ill_typed`` None, and would come out as 128 and false."""
+    result = sparql.run_query(
+        Graph(),
+        'SELECT ?b ?y WHERE { VALUES (?b ?y) { ("128"^^xsd:byte "yes"^^xsd:boolean) } }',
+    )
+    assert [sparql.json_cell(term) for term in result.rows[0]] == [
+        {"value": "128", "datatype": str(XSD.byte)},
+        {"value": "yes", "datatype": str(XSD.boolean)},
+    ]
 
 
 def test_an_ill_typed_boolean_is_not_read_as_false():
