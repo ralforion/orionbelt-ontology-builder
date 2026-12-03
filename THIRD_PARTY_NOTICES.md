@@ -48,11 +48,11 @@ third-party works redistributed unmodified.
 
 Copyright notices, as stated by the works themselves:
 
-- **FOAF** — Copyright © 2000-2014 Dan Brickley and Libby Miller.
-- **GoodRelations** — `dcterms:license` in the file names CC BY 3.0.
-- **pizza.owl** — `dcterms:license` in the file reads "Creative Commons Attribution 3.0 (CC BY 3.0)".
-- **PROV-O** — Copyright © 2011-2013 W3C® (MIT, ERCIM, Keio, Beihang).
-- **wine.owl** — published with the OWL Guide, Copyright © 2004 W3C® (MIT, ERCIM, Keio).
+- **FOAF**: Copyright © 2000-2014 Dan Brickley and Libby Miller.
+- **GoodRelations**: `dcterms:license` in the file names CC BY 3.0.
+- **pizza.owl**: `dcterms:license` in the file reads "Creative Commons Attribution 3.0 (CC BY 3.0)".
+- **PROV-O**: Copyright © 2011-2013 W3C® (MIT, ERCIM, Keio, Beihang).
+- **wine.owl**: published with the OWL Guide, Copyright © 2004 W3C® (MIT, ERCIM, Keio).
 
 `samples/geography-thesaurus.ttl` and `samples/skos-showcase.ttl` are our own work and are
 covered by this project's licence.
@@ -66,6 +66,21 @@ document-use rules, which is the W3C Document License. The other files state the
 their own metadata, and gist and gUFO ship their licence text alongside the data.
 
 Verified 2026-08-29.
+
+## Logos
+
+The wheel and the container image also ship our own logos. They are not third-party works, but
+they are not under the Business Source License either: they are all rights reserved, on the terms
+in [`LICENSES/LicenseRef-RALFORION-Logo.txt`](LICENSES/LicenseRef-RALFORION-Logo.txt), which the
+wheel carries next to LICENSE. Those terms let you keep the files, unmodified, in copies of this
+repository, the package and the image.
+
+| Shipped as | Logo |
+|---|---|
+| `orionbelt_ontology_builder/assets/ORIONBELT_Logo.png` | OrionBelt, for a light theme |
+| `orionbelt_ontology_builder/assets/ORIONBELT Logo w.png` | OrionBelt, for a dark theme |
+| `orionbelt_ontology_builder/assets/RALFORION_doo_Logo.png` | RALFORION d.o.o. |
+| `orionbelt_ontology_builder/favicon.png` | The OrionBelt mark, as the browser tab icon |
 
 ## Python dependencies
 

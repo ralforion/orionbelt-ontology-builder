@@ -186,6 +186,20 @@ def test_reuse_credits_each_third_party_file_to_its_own_authors(reuse_report):
         assert found == holders, f"REUSE credits {path} to {found}, not {holders}"
 
 
+def test_the_notices_name_every_logo_file(reuse_report):
+    """The logos ship in the wheel and the image on terms of their own, not
+    BUSL-1.1, so the notices say which files those terms cover."""
+    notices = NOTICES.read_text(encoding="utf-8")
+    logos = [
+        path
+        for path, (licences, _) in reuse_report.items()
+        if licences == {"LicenseRef-RALFORION-Logo"}
+    ]
+    assert logos, "REUSE labels no file LicenseRef-RALFORION-Logo"
+    for path in logos:
+        assert f"`{path}`" in notices, f"{path} is a logo the notices do not name"
+
+
 def _build_wheel(out_dir: Path) -> Path | None:
     """Build a wheel into ``out_dir``, or None when no builder is available.
 
