@@ -16,6 +16,7 @@ their sections are named as they were then.
 
 - **The Docker image declares its license** (#581). Its `org.opencontainers.image.licenses` label read `NOASSERTION`: the publish workflow copied the license GitHub detects, and GitHub does not recognize BUSL-1.1. The workflow and the Dockerfile now set `BUSL-1.1`, so a locally built image carries it too.
 - The Docker image no longer carries a second copy of five sample ontologies (#581). A top-level `samples/` folder from before the app became a package was still in the repository, read by nothing, and copied into the image as `/app/samples`. The app reads the package's own copies, which are unchanged.
+- **The trademark notice says where OrionBelt is registered and who owns it** (#584). The README called OrionBelt® "a registered trademark of RALFORION d.o.o.", but the mark is registered in the European Union only (EUTM 019338987), and the register names two owners. The notice now says both. The app's start screen, which the hosted app shows everywhere, titles itself "OrionBelt Ontology Builder" without the ®, since there is no room there to say where it applies.
 
 ### Docs
 
