@@ -7,6 +7,10 @@ their sections are named as they were then.
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-03
+
+SKOS-XL labels are editable now: write them on a concept, and convert a whole vocabulary between plain SKOS and SKOS-XL. SPARQL results keep their types, so an agent reads a count as a number.
+
 ### Added
 
 - **SKOS-XL labels can be written, edited and removed** (#574). A concept's label editor offers `skosxl:prefLabel`, `skosxl:altLabel` and `skosxl:hiddenLabel` beside the plain kinds. Editing a SKOS-XL label's text keeps its resource, so a note or a link on the label stays with it. Removing one deletes the resource and what is said about it, unless another concept shares it or it is also something other than a label. The Add Concept form can write the preferred label as SKOS-XL, and a vocabulary that already labels that way gets that form offered first.
@@ -19,6 +23,7 @@ their sections are named as they were then.
 - One preferred label per language holds across both forms (#574): a new `prefLabel` replaces a different one in its language, plain or SKOS-XL. The same text in both forms is one label and stays.
 - The `missing_lang` fix re-tags untagged SKOS-XL labels too, in place (#574).
 - The editorial `skos_xl_labels` notice is gone (#574). It said SKOS-XL labels could not be edited here.
+- The lock file moves FastAPI to 0.165.0, Uvicorn to 0.54.0 and httpx to 0.29.0, which the `api` extra runs on (#576, #578).
 
 ### Fixed
 
