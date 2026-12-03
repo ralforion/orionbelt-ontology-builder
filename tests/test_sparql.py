@@ -6,7 +6,7 @@ import sys
 import time
 
 import pytest
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import XSD, BNode, Graph, Literal, Namespace, URIRef
 
 from orionbelt_ontology_builder import sparql
 
@@ -136,10 +136,10 @@ def test_select_returns_columns_and_rows(populated_om):
         "SELECT ?c WHERE { ?c a <http://www.w3.org/2002/07/owl#Class> }",
     )
     assert result.columns == ["c"]
-    # The ontology's namespace is bound to the empty prefix, so its entities
-    # render the way Turtle writes them.
-    names = {row[0] for row in result.rows}
-    assert ":Person" in names
+    assert URIRef("http://test.org/ont#Person") in {row[0] for row in result.rows}
+    # The table shows the ontology's own entities the way Turtle writes them:
+    # its namespace is bound to the empty prefix.
+    assert ":Person" in sparql.table_columns(result)["c"]
 
 
 def test_ask_returns_a_boolean(populated_om):
@@ -161,8 +161,8 @@ def test_construct_returns_a_graph(populated_om):
 
 
 def test_each_row_carries_the_uris_it_names(populated_om):
-    """For "Show on graph" (issue #395): the rows are display text, so the URIs
-    are kept beside them, in column order, without literals or blanks."""
+    """For "Show on graph" (issue #395): the URIs each row names, in column
+    order, without literals or blanks."""
     result = sparql.run_query(
         populated_om.graph,
         "SELECT ?c ?parent ?label WHERE { ?c rdfs:subClassOf ?parent ; "
@@ -218,7 +218,8 @@ def test_language_tagged_literals_keep_their_tag(om):
     result = sparql.run_query(
         om.graph, "SELECT ?o WHERE { ?s <http://example.org/label> ?o }"
     )
-    assert result.rows == [["Chien@fr"]]
+    assert result.rows == [[Literal("Chien", lang="fr")]]
+    assert sparql.table_columns(result) == {"o": ["Chien@fr"]}
 
 
 def test_format_term_prefers_the_most_specific_namespace():
@@ -363,9 +364,209 @@ def test_timeout_is_clamped_to_the_ceiling(populated_om):
 
 
 def test_rows_to_csv_round_trips():
-    csv_text = sparql.rows_to_csv(["a", "b"], [["1", "2"], ["3", "4"]])
-    assert csv_text.splitlines()[0] == "a,b"
-    assert "3,4" in csv_text
+    csv_text = sparql.rows_to_csv(["a", "b"], [[Literal(1), Literal(2)]])
+    assert csv_text.splitlines() == ["a,b", "1,2"]
+
+
+def test_csv_follows_the_sparql_results_format():
+    """Full IRIs, a literal's text without its tag or datatype, ``_:`` blank
+    nodes, and an empty field for unbound: readable without the ontology's
+    prefixes, which the file does not carry."""
+    blank = BNode("b0")
+    csv_text = sparql.rows_to_csv(
+        ["s", "label", "n", "x"],
+        [
+            [EX.a, Literal("Chien", lang="fr"), Literal(42), None],
+            [blank, Literal("a, b"), Literal("1.5", datatype=XSD.decimal), None],
+        ],
+    )
+    assert csv_text.split("\r\n") == [
+        "s,label,n,x",
+        "http://example.org/a,Chien,42,",
+        '_:b0,"a, b",1.5,',
+        "",
+    ]
+
+
+# --- typed results ---------------------------------------------------------
+
+
+def _typed_result(om):
+    om.graph.add((EX.a, EX.label, Literal("Alpha", lang="en")))
+    om.graph.add((EX.a, EX.size, Literal(3)))
+    om.graph.add((EX.b, EX.size, Literal("2.5", datatype=XSD.decimal)))
+    om.graph.add((EX.b, EX.flag, Literal(True)))
+    return sparql.run_query(
+        om.graph,
+        "PREFIX ex: <http://example.org/> SELECT ?s ?label ?size ?flag WHERE { "
+        "?s ex:size ?size OPTIONAL { ?s ex:label ?label } "
+        "OPTIONAL { ?s ex:flag ?flag } } ORDER BY ?s",
+    )
+
+
+def test_rows_keep_the_terms_the_query_bound(om):
+    """Formatting is left to each use, so nothing is lost before it: the
+    datatype, the language tag, the full IRI, and unbound as None."""
+    result = _typed_result(om)
+    assert result.rows == [
+        [EX.a, Literal("Alpha", lang="en"), Literal(3), None],
+        [EX.b, None, Literal("2.5", datatype=XSD.decimal), Literal(True)],
+    ]
+
+
+def test_a_count_is_a_number():
+    result = sparql.run_query(
+        _cartesian_graph(42), "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }"
+    )
+    assert sparql.table_columns(result) == {"n": [42]}
+    assert result.table == {"n": [42]}, "the page's copy, worked out once"
+    assert sparql.json_cell(result.rows[0][0]) == 42
+
+
+def test_the_table_has_numeric_columns_and_shows_unbound_apart(om):
+    """A column of numbers sorts as numbers ("10" sorted before "9" as text).
+    Unbound is None, not the empty string a literal can be."""
+    table = sparql.table_columns(_typed_result(om))
+    assert table["size"] == [3, 2.5]
+    assert table["label"] == ["Alpha@en", None]
+    assert table["flag"] == [None, "true"]
+
+
+def test_a_column_that_is_not_all_numbers_stays_text(om):
+    om.graph.add((EX.a, EX.v, Literal(5)))
+    om.graph.add((EX.b, EX.v, Literal("five")))
+    om.graph.add((EX.c, EX.v, Literal(2**70)))
+    result = sparql.run_query(
+        om.graph,
+        "SELECT ?v WHERE { ?s <http://example.org/v> ?v FILTER(isNumeric(?v)) } "
+        "ORDER BY ?v",
+    )
+    assert sparql.table_columns(result) == {"v": ["5", str(2**70)]}, (
+        "a whole number the table cannot show is shown as text"
+    )
+    mixed = sparql.run_query(
+        om.graph, "SELECT ?v WHERE { ?s <http://example.org/v> ?v } ORDER BY ?s"
+    )
+    assert sparql.table_columns(mixed) == {"v": ["5", "five", str(2**70)]}
+
+
+def _table(query):
+    return sparql.table_columns(sparql.run_query(Graph(), query))
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        ("9007199254740991 -9007199254740991", [9007199254740991, -9007199254740991]),
+        ("9007199254740991 2.5", [9007199254740991, 2.5]),
+        # Streamlit's renderer refuses a whole number past 2**53 - 1, and a
+        # float column would round one.
+        ("9007199254740992", ["9007199254740992"]),
+        ("-9007199254740993", ["-9007199254740993"]),
+        ("9007199254740993 2.5", ["9007199254740993", "2.5"]),
+        # Every double this large is a whole number.
+        ("1e20 2.5", ["1e+20", "2.5"]),
+    ],
+)
+def test_a_column_is_numeric_only_if_the_table_shows_every_number(values, expected):
+    assert _table(f"SELECT ?v WHERE {{ VALUES ?v {{ {values} }} }}") == {"v": expected}
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "9007199254740993.0",  # no float is this decimal
+        '"sNaN"^^xsd:decimal',  # float() raises on it
+        '"128"^^xsd:byte',  # ill-typed: out of the byte range
+    ],
+)
+def test_a_number_the_table_would_change_is_shown_as_text(value):
+    table = _table(f"SELECT ?v WHERE {{ VALUES ?v {{ {value} 1 }} }}")
+    assert table["v"][1] == "1", "the column is text"
+
+
+@pytest.mark.parametrize(
+    ("term", "expected"),
+    [
+        (None, None),
+        (EX.a, "http://example.org/a"),
+        (BNode("b0"), "_:b0"),
+        (Literal("plain"), "plain"),
+        (Literal("typed", datatype=XSD.string), "typed"),
+        (Literal("Chien", lang="fr"), {"value": "Chien", "lang": "fr"}),
+        (Literal(42), 42),
+        (Literal("007", datatype=XSD.int), 7),
+        (Literal("2.50", datatype=XSD.decimal), 2.5),
+        (Literal("0.1", datatype=XSD.decimal), 0.1),
+        (Literal("1e3", datatype=XSD.double), 1000.0),
+        (Literal(True), True),
+        (Literal("0", datatype=XSD.boolean), False),
+        (
+            Literal("2026-12-03", datatype=XSD.date),
+            {"value": "2026-12-03", "datatype": str(XSD.date)},
+        ),
+        (
+            # Unnormalized, or rdflib would write it ``nan``.
+            Literal("NaN", datatype=XSD.double, normalize=False),
+            {"value": "NaN", "datatype": str(XSD.double)},
+        ),
+        (
+            Literal("many", datatype=XSD.integer),
+            {"value": "many", "datatype": str(XSD.integer)},
+        ),
+        # In the lexical space of xsd:integer, outside the value space of
+        # xsd:byte: a Python int all the same.
+        (
+            Literal("128", datatype=XSD.byte),
+            {"value": "128", "datatype": str(XSD.byte)},
+        ),
+        # No float is these, so a JSON number would be another value.
+        (
+            Literal("9007199254740993.0", datatype=XSD.decimal),
+            {"value": "9007199254740993.0", "datatype": str(XSD.decimal)},
+        ),
+        (
+            Literal("1.333333333333333333333333333", datatype=XSD.decimal),
+            {"value": "1.333333333333333333333333333", "datatype": str(XSD.decimal)},
+        ),
+        # Python's Decimal reads these; float() refuses the signaling one.
+        (
+            Literal("sNaN", datatype=XSD.decimal),
+            {"value": "sNaN", "datatype": str(XSD.decimal)},
+        ),
+        (
+            Literal("NaN", datatype=XSD.decimal),
+            {"value": "NaN", "datatype": str(XSD.decimal)},
+        ),
+    ],
+)
+def test_json_cells_are_typed(term, expected):
+    """NaN and an ill-typed value keep their text: JSON has no NaN, and "many"
+    is not a number whatever its datatype says."""
+    cell = sparql.json_cell(term)
+    assert cell == expected
+    assert type(cell) is type(expected)
+
+
+def test_an_ill_typed_value_a_query_wrote_keeps_its_datatype():
+    """rdflib checks a literal only when it builds it from text: one a query
+    writes has ``ill_typed`` None, and would come out as 128 and false."""
+    result = sparql.run_query(
+        Graph(),
+        'SELECT ?b ?y WHERE { VALUES (?b ?y) { ("128"^^xsd:byte "yes"^^xsd:boolean) } }',
+    )
+    assert [sparql.json_cell(term) for term in result.rows[0]] == [
+        {"value": "128", "datatype": str(XSD.byte)},
+        {"value": "yes", "datatype": str(XSD.boolean)},
+    ]
+
+
+def test_an_ill_typed_boolean_is_not_read_as_false():
+    """rdflib reads any boolean it cannot parse as False. Unnormalized, or it
+    would also rewrite the text to ``false``."""
+    with pytest.warns(UserWarning, match="weird boolean"):
+        term = Literal("yes", datatype=XSD.boolean, normalize=False)
+    assert sparql.json_cell(term) == {"value": "yes", "datatype": str(XSD.boolean)}
 
 
 # --- dataset clauses -------------------------------------------------------
@@ -459,9 +660,9 @@ def test_reordering_keeps_each_value_under_its_own_column():
     graph.add((EX.subj, EX.pred, Literal("the object")))
     result = sparql.run_query(graph, "SELECT * WHERE { ?s ?p ?o }")
     row = dict(zip(result.columns, result.rows[0], strict=True))
-    assert row["s"].endswith("subj")
-    assert row["p"].endswith("pred")
-    assert row["o"] == "the object"
+    assert row["s"] == EX.subj
+    assert row["p"] == EX.pred
+    assert row["o"] == Literal("the object")
 
 
 def test_ordered_vars_places_unknown_variables_last_by_name():

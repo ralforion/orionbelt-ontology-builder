@@ -44,12 +44,21 @@ def _graph(*triples) -> Graph:
     return graph
 
 
+def _texts(result) -> list[list[str]]:
+    """The rows as the page's table shows them."""
+    return [
+        [sparql.format_term(cell, result.prefixes) for cell in row]
+        for row in result.rows
+    ]
+
+
 def _rows(result) -> Counter:
-    """The rows as a multiset, blank node labels left out: each engine names
-    blank nodes its own way."""
+    """The rows as a multiset of their text, blank node labels left out: each
+    engine names blank nodes its own way. Text, because the engines differ in
+    ways the page lists: ``1.50`` comes back as ``1.5`` from Oxigraph."""
     return Counter(
         tuple("_:" if cell.startswith("_:") else cell for cell in row)
-        for row in result.rows
+        for row in _texts(result)
     )
 
 
@@ -87,7 +96,9 @@ def test_a_large_ontology_runs_on_oxigraph_and_a_small_one_on_rdflib():
     query = PREFIXES + "SELECT (COUNT(*) AS ?n) WHERE { ?c a owl:Class }"
     result = sparql.run_query(big, query)
     assert result.engine == "oxigraph"
-    assert result.rows == [[str(sparql.OXIGRAPH_MIN_TRIPLES // 2)]]
+    assert result.rows == [[Literal(sparql.OXIGRAPH_MIN_TRIPLES // 2)]], (
+        "a count is an xsd:integer on Oxigraph too"
+    )
     assert result.engine_note == ""
 
     chosen = sparql.run_query(big, query, engine="rdflib")
@@ -109,11 +120,11 @@ def test_oxigraph_can_be_chosen_at_any_size():
     query = PREFIXES + "SELECT ?t WHERE { ex:a rdfs:comment ?t FILTER(regex(?t, %s)) }"
     plain = sparql.run_query(graph, query % '"^a+"', engine="oxigraph")
     assert plain.engine == "oxigraph"
-    assert plain.rows == [["aa bb"]]
+    assert _texts(plain) == [["aa bb"]]
     backreference = sparql.run_query(graph, query % '"(a)\\\\1"', engine="oxigraph")
     assert backreference.engine == "rdflib"
     assert "REGEX" in backreference.engine_note
-    assert backreference.rows == [["aa bb"]]
+    assert _texts(backreference) == [["aa bb"]]
 
 
 def test_language_tags_come_back_as_written(on_oxigraph):
@@ -125,7 +136,7 @@ def test_language_tags_come_back_as_written(on_oxigraph):
         graph, PREFIXES + "SELECT ?l WHERE { ex:a rdfs:label ?l } ORDER BY ?l"
     )
     assert result.engine == "oxigraph"
-    assert sorted(result.rows) == [["Colour@en-GB"], ["Farbe@de"]]
+    assert sorted(_texts(result)) == [["Colour@en-GB"], ["Farbe@de"]]
 
 
 def test_lang_on_mixed_case_tags_goes_to_rdflib(on_oxigraph):
@@ -138,7 +149,7 @@ def test_lang_on_mixed_case_tags_goes_to_rdflib(on_oxigraph):
     )
     assert result.engine == "rdflib"
     assert "en-GB" in result.engine_note
-    assert result.rows == [["Colour@en-GB"]]
+    assert _texts(result) == [["Colour@en-GB"]]
 
 
 def test_langmatches_ignores_case_and_stays_on_oxigraph(on_oxigraph):
@@ -149,7 +160,7 @@ def test_langmatches_ignores_case_and_stays_on_oxigraph(on_oxigraph):
         + 'SELECT ?l WHERE { ex:a rdfs:label ?l FILTER(langMatches(lang(?l), "en")) }',
     )
     assert result.engine == "oxigraph"
-    assert result.rows == [["Colour@en-GB"]]
+    assert _texts(result) == [["Colour@en-GB"]]
 
 
 def test_lang_on_lowercase_tags_stays_on_oxigraph(on_oxigraph):
@@ -158,7 +169,7 @@ def test_lang_on_lowercase_tags_stays_on_oxigraph(on_oxigraph):
         graph, PREFIXES + "SELECT (lang(?l) AS ?t) WHERE { ex:a rdfs:label ?l }"
     )
     assert result.engine == "oxigraph"
-    assert result.rows == [["de"]]
+    assert _texts(result) == [["de"]]
 
 
 def test_a_tag_written_in_two_cases_goes_to_rdflib(on_oxigraph):
@@ -197,7 +208,7 @@ def test_a_regex_oxigraph_cannot_read_goes_to_rdflib(on_oxigraph, condition):
     )
     assert result.engine == "rdflib"
     assert "REGEX" in result.engine_note
-    assert result.rows == [["aa bb"]]
+    assert _texts(result) == [["aa bb"]]
 
 
 def test_a_plain_regex_stays_on_oxigraph(on_oxigraph):
@@ -208,7 +219,7 @@ def test_a_plain_regex_stays_on_oxigraph(on_oxigraph):
         + 'SELECT ?t WHERE { ex:a rdfs:comment ?t FILTER(regex(?t, "^a+ b", "i")) }',
     )
     assert result.engine == "oxigraph"
-    assert result.rows == [["aa bb"]]
+    assert _texts(result) == [["aa bb"]]
 
 
 def test_a_query_oxigraph_rejects_runs_on_rdflib(on_oxigraph):
@@ -217,7 +228,7 @@ def test_a_query_oxigraph_rejects_runs_on_rdflib(on_oxigraph):
     result = sparql.run_query(graph, "SELECT ?l WHERE { <rel> ?p ?l }")
     assert result.engine == "rdflib"
     assert "could not run" in result.engine_note
-    assert result.rows == [["x"]]
+    assert _texts(result) == [["x"]]
 
 
 def test_the_read_only_rules_hold_before_oxigraph_is_asked(on_oxigraph, monkeypatch):

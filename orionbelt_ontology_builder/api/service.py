@@ -36,7 +36,7 @@ from ..ontology_manager import (
     PathSearchLimitError,
     UndoManager,
 )
-from ..sparql import QueryError, run_query
+from ..sparql import QueryError, json_cell, run_query
 
 #: Most rows of a listing or a search one call returns.
 MAX_LIMIT = 500
@@ -580,7 +580,7 @@ class OntologyService:
             out: dict[str, Any] = {
                 "form": res.form,
                 "columns": res.columns,
-                "rows": res.rows,
+                "rows": [[json_cell(term) for term in row] for row in res.rows],
                 "row_count": res.row_count,
                 "truncated": res.truncated,
                 "timed_out": res.timed_out,
