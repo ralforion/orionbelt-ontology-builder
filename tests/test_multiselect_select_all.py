@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Which multi-pickers keep their "Select all" row (SELECT_ALL_NOTE).
 
 The row is never what Enter takes (``test_case_picker.py`` drives that), so it

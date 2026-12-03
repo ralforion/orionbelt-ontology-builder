@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Per-linked-file Visualization state: node filters and focus seeds (issue #164).
 
 Issue #142 kept these two out of the cross-session settings because they name

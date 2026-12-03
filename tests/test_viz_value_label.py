@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """How annotation and literal values are drawn on graph nodes (issue #511)."""
 
 import pytest

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """What the dashboard shows about the loaded ontology.
 
 Counts, how well the ontology's own entities are documented, the shape of its

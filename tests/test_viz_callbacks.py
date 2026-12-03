@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Visualization page's widget callbacks (issue #219).
 
 Streamlit runs an ``on_change`` callback before the script reruns, and a widget

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Language codes offered in the annotation Language fields (issue #252).
 
 The language tag is the one part of an annotation that cannot be looked up in

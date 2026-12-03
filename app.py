@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Top-level Streamlit entry point.
 
 Streamlit Cloud (and `streamlit run app.py` locally) executes this file.

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Rules about names: duplicate labels and naming conventions."""
 
 from __future__ import annotations

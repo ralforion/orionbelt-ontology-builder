@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding a restriction by clicking the two classes it relates (issue #221).
 
 Which restriction types belong in the graph flow, and which slot of the axiom

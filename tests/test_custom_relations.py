@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Custom relations: direct links between named resources (issue #484).
 
 A custom relation is ``:step1 :nextItem :step2`` with ``:nextItem`` declared as

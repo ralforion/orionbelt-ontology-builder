@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Renaming a custom annotation type (issue #287).
 
 Doing it by hand means replacing every ``ns1:<name>`` in the Turtle, which only

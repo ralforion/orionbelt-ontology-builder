@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A rename must not zoom the graph out (issue #329).
 
 Renaming an entity mints a new URI, and its graph node is keyed by a hash of

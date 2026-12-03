@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A selected node keeps a readable colour (issue #400).
 
 vis-network paints a selected node in its own default highlight — a pale

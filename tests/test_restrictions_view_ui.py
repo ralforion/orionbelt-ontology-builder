@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Restrictions View renders duplicate restrictions without a key clash (#148 review).
 
 Two identical restrictions produce two equal dicts from get_restrictions(), so

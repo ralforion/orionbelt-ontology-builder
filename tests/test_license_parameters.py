@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The BUSL parameter block must not go stale.
 
 The Licensed Work used to name a version ("OrionBelt Ontology Builder 0.8"),
@@ -31,3 +35,12 @@ def test_the_conversion_parameters_are_still_there():
     text = _LICENSE.read_text()
     assert "Change Date:          2030-03-30" in text
     assert "Change License:       Apache License, Version 2.0" in text
+
+
+def test_the_reuse_copy_is_the_licence():
+    """REUSE wants the text under LICENSES/. It is the filled-in LICENSE, not
+    SPDX's blank BUSL-1.1, which has no Parameters block and so no terms."""
+    copy = _LICENSE.parent / "LICENSES" / "BUSL-1.1.txt"
+    assert copy.read_bytes() == _LICENSE.read_bytes(), (
+        "LICENSES/BUSL-1.1.txt differs from LICENSE; copy LICENSE over it"
+    )

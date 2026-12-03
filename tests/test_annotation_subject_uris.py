@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """An annotation belongs to the resource's own URI, not to its local name.
 
 The Annotations page addressed the resource it was annotating by local name,

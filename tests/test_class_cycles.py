@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """validate() reports a subClassOf cycle (issue #413).
 
 Nothing used to mention one. The tree view marks the back-edge it walks into

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Custom relations on the Relations page and in the graph (issue #484).
 
 Seeded through the environment, like test_viz_relation_restriction_edit.py,

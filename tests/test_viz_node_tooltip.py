@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The node tooltip has to be styled here, because vis's stylesheet is not vendored.
 
 The viewer loads `vis-network.min.js` and nothing else. vis puts `.vis-tooltip`

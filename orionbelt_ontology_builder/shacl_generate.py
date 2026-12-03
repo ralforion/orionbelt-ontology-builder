@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """SHACL shapes derived from the ontology's own axioms (issue #498).
 
 Most useful shapes follow from what the model already says: a cardinality

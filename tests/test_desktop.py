@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for the native desktop launcher (``orionbelt-ontology-builder-desktop``)."""
 
 import importlib.util

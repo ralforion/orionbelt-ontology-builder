@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Selectable language codes for annotations (issue #252).
 
 Two halves: the shipped code tables and the pack helpers, which are plain data

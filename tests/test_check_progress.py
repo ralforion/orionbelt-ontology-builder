@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The quality, SHACL and reasoning runs say where they are while they run."""
 
 from rdflib import Literal, URIRef

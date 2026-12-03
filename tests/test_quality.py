@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Quality rules (orionbelt_ontology_builder.quality): each rule, scoping, samples."""
 
 import re

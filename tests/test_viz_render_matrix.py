@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Visualization page renders under awkward setting combinations.
 
 Every display toggle, the node filters and focus mode are persisted separately,

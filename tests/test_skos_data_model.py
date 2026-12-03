@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for the language-aware, multi-valued SKOS data model (WS-3).
 
 The engine used to expose one untagged ``prefLabel``, one ``definition`` and

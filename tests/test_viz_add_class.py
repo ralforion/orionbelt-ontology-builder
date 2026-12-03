@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding a class from the Visualization panel (issue #221).
 
 The form itself is Streamlit wiring, but two decisions in front of it are not:

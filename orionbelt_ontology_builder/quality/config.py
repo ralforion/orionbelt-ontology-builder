@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Which rules run, at what severity, over which resources.
 
 A configuration is a profile plus per-rule overrides. Settings resolve in three

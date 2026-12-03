@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The SKOS examples practise what the validator preaches.
 
 Two guards, and the second is the one that matters. Asserting an example

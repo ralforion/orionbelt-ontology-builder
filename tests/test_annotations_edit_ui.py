@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """An annotation can be edited from the Annotations page (issue #257).
 
 The page's list offered only a delete, so fixing a typo in a value meant

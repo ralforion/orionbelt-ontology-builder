@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Which backdrop the app thinks it is drawn on.
 
 ``st.context.theme`` reports a theme's *base*, and a config.toml that overrides

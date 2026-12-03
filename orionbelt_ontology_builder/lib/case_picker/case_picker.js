@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: RALFORION d.o.o.
+//
+// SPDX-License-Identifier: BUSL-1.1
+
 // A picker whose search ranks by the case you type (issue #468).
 //
 // Streamlit's own selectbox ranks case-insensitively, so `fn` and `FN` always

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """SKOS rules, built on the SKOS validator's own helpers.
 
 The SKOS page owns these checks and their autofixes; the quality view reports

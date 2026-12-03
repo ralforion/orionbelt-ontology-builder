@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """What the app says when an ontology is large (WP3)."""
 
 from streamlit.testing.v1 import AppTest

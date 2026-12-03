@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Vega-Lite specs for the dashboard's charts.
 
 Pure functions from rows to a spec, so a test can check what is drawn

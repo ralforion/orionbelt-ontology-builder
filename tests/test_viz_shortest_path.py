@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The shortest path highlighted on the Visualization canvas (issue #176).
 
 The search itself is covered in ``test_shortest_path.py``. What this checks is

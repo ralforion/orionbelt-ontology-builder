@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Every page and every sub-tab renders at least once.
 
 Splitting app.py moved six ``from .templates import ...`` and

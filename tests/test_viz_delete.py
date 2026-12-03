@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Deleting from the Visualization details panel (issue #222).
 
 The counterpart to adding from the graph (#221): what you can select, you can

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding a class relation by clicking its two ends on the graph (issue #221).
 
 Pressing "Add relation" fixes the selected class as the subject and waits for the

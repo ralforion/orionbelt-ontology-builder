@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The app's text size (issue #387).
 
 Kept where the language packs and the SPARQL editor state are kept: the local

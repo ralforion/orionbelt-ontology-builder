@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Language fields pick from a pack instead of being typed (issue #252).
 
 Driven through ``render_add_annotation`` and ``render_annotation_form`` rather

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Restrictions are identified by their whole spec, not (class, property, type).
 
 A class can carry several restrictions on the same property with the same type,

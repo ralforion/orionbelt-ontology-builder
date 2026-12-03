@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding individuals and annotations from the graph (issue #221).
 
 Both take their subject from what is selected rather than asking for it again,

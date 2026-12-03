@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: RALFORION d.o.o.
+//
+// SPDX-License-Identifier: BUSL-1.1
+
 // Just enough DOM to drive case_picker.js under Node, for tests/test_case_picker.py.
 //
 // Usage: node case_picker_dom.mjs <path to case_picker.js> <scenario JSON>

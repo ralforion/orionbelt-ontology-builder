@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """One module per Streamlit page.
 
 Each page renders on its own and shares nothing with its siblings: they call

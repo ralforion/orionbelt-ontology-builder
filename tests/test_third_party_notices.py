@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Every third-party work we redistribute ships its licence text.
 
 The wheel carries a vendored copy of vis-network and seven third-party
@@ -79,6 +83,44 @@ def test_every_bundled_third_party_file_is_accounted_for():
         assert licence in notices, f"{licence} is not stated in THIRD_PARTY_NOTICES.md"
 
 
+#: The notices' name for each licence, as the SPDX identifier REUSE.toml uses.
+#: SPDX has none for the W3C Document License (2015); W3C-20150513 is the W3C
+#: Software and Document License, a different text.
+SPDX_IDS = {
+    "CC BY 1.0": "CC-BY-1.0",
+    "CC BY 3.0": "CC-BY-3.0",
+    "CC BY 4.0": "CC-BY-4.0",
+    "W3C Document License": "LicenseRef-W3C-Document-License-2015",
+    "MIT": "MIT",
+    "Apache-2.0": "Apache-2.0",
+}
+
+
+def test_reuse_gives_every_bundled_file_the_licence_the_notices_name():
+    """REUSE.toml labels every file without a header BUSL-1.1 unless a later
+    table says otherwise, so a third-party file its tables miss passes
+    `reuse lint` as our own work. The notices know which files are not."""
+    report = subprocess.run(
+        [sys.executable, "-m", "reuse", "spdx"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    found: dict[str, set[str]] = {}
+    for block in report.split("\n\n"):
+        name = re.search(r"^FileName: \./(.+)$", block, re.MULTILINE)
+        if name:
+            found[name[1]] = set(
+                re.findall(r"^LicenseInfoInFile: (.+)$", block, re.MULTILINE)
+            )
+    for rel, (_, licence) in BUNDLED.items():
+        path = f"{PKG.name}/{rel}"
+        assert found.get(path) == {SPDX_IDS[licence]}, (
+            f"REUSE gives {path} {found.get(path)}; the notices say {licence}"
+        )
+
+
 def _build_wheel(out_dir: Path) -> Path | None:
     """Build a wheel into ``out_dir``, or None when no builder is available.
 
@@ -139,6 +181,16 @@ def test_the_notices_reach_the_wheel(wheel_names):
     assert any(n.endswith("THIRD_PARTY_NOTICES.md") for n in wheel_names), (
         "THIRD_PARTY_NOTICES.md is not in the wheel"
     )
+
+
+def test_the_logo_terms_reach_the_wheel(wheel_names):
+    """The wheel ships the logos (assets/, favicon.png), which are not under
+    BUSL-1.1. Someone who installs from PyPI never sees the repository's
+    LICENSES/, so the text that says what they may do with them comes along."""
+    assert any(
+        n.endswith("licenses/LICENSES/LicenseRef-RALFORION-Logo.txt")
+        for n in wheel_names
+    ), "the logo terms are not in the wheel"
 
 
 def test_every_licence_text_reaches_the_wheel(wheel_names):

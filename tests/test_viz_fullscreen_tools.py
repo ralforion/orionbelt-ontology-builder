@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The sidebar's tools on the graph in fullscreen (issue #452).
 
 Fullscreen hides the sidebar, and with it Undo, Redo, the search and the

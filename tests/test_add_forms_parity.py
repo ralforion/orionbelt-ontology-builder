@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The add forms must validate what the editors validate (issue #152 follow-up).
 
 Written after diffing the two paths: the editors were fixed first, which left the

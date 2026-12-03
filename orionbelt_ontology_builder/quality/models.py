@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """What a quality run produces: findings, per-rule status, and the run itself."""
 
 from __future__ import annotations

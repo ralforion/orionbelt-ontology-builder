@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The package's own files resolve from wherever the code lives.
 
 Splitting app.py into a ``views`` package broke the graph: the component

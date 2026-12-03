@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """One number for "triples" wherever the app reports it (issue #263).
 
 Importing a file flashed "(14 triples)" while Quick Stats read "Triples: 12"

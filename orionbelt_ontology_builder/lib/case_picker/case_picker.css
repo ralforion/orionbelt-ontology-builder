@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: RALFORION d.o.o.
+ *
+ * SPDX-License-Identifier: BUSL-1.1
+ */
+
 /* Tinted from the inherited text colour so it follows any theme; the dropdown
    background is the app's own, set by case_picker.js as --cp-background.
    0.875rem throughout: the size of Streamlit's own dropdown text and labels. */

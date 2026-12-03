@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Pasting and copying the focus nodes (issue #283).
 
 Focus mode gets the node filter's restore-a-view box (issue #179): the seeds

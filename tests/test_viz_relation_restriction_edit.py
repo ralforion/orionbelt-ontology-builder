@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Editing a relation or restriction from the Visualization graph (issue #152).
 
 Stage 1 gave Relations and Restrictions their own row editors. This is stage 2:

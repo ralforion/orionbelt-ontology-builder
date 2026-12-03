@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Parallel edges between the same two nodes must not overlap (issue #245).
 
 Two entities can be connected several times over — disjointWith and an object

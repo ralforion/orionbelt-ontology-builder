@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Shared UI helpers for the Streamlit pages.
 
 Everything the pages have in common: session and flash state, the undo

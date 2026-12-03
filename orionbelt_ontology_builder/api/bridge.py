@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tie the running Streamlit session to the API.
 
 Three things, all no-ops unless the API is enabled (:func:`.server.api_enabled`):

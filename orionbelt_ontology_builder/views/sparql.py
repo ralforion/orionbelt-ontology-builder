@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The SPARQL query page.
 
 Read-only by design: the engine in :mod:`..sparql` accepts SELECT/ASK/CONSTRUCT/

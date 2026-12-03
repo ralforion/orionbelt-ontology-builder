@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Local-filesystem persistence for the desktop / locally launched app.
 
 The hosted Streamlit Cloud deployment must never write to the local filesystem,

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Listings followed edit by edit equal listings built from scratch.
 
 The memoised listings in ``ontology_manager._LISTING_UPDATES`` follow the

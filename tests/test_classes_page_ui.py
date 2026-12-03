@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Regression tests for the View Classes page selector (issue #140 / PR #143).
 
 These render the real ``render_classes`` via Streamlit's ``AppTest`` so the

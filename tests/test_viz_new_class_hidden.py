@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A class created while the node filter is narrowed (issue #194).
 
 Auto-adding every new class into the filter was right for the default view and

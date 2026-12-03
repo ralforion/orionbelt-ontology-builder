@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Curved or straight edges, and who decides (issue #425).
 
 The curve on an edge that is the only link between its two nodes is decoration,

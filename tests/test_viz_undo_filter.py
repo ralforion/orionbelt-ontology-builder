@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Undo and redo keep the graph's node filters (issue #401).
 
 The Visualization tells an edit apart from a whole-ontology swap by comparing

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding an annotation keeps the chosen type and clears the value.
 
 A successful add puts the new type into the used-predicate options. The picker

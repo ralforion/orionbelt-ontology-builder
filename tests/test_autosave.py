@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for browser-localStorage autosave helpers.
 
 The localStorage I/O itself is a frontend component and can't run headless, but

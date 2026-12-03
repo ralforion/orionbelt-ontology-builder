@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Read and set a ``case_picker.case_selectbox`` in an AppTest run.
 
 AppTest has no accessor for a custom component: it renders as an unknown

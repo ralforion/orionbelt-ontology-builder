@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Editing a relation row in place (issue #152).
 
 Drives ``render_relation_rows`` directly rather than the whole Relations page:

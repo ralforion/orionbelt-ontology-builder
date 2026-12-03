@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The advertised Python floor is the one CI actually tests.
 
 `requires-python` used to say 3.10 while the matrix tested only 3.12 and 3.14,

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The "Annotation Types" tab renames a custom annotation type (issue #287).
 
 Driven through the tab's own render function rather than the page: the page's

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The selected node's links are drawn in front (issue #385).
 
 vis draws the edges in one pass and their arrowheads in a second, both walking

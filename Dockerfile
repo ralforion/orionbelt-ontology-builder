@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 # OrionBelt Ontology Builder — container image
 #
 # Build:  docker build -t ralforion/orionbelt-ontology-builder .

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Rules about the shape of the model: hierarchy, connectivity, property pairs."""
 
 from __future__ import annotations

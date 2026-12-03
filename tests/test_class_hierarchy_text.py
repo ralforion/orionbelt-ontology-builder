@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Text class-hierarchy rendering: subClassOf cycles (#171), and the DAG
 expansion that made it exponential (#371)."""
 

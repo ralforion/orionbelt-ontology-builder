@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guards for the graph viewer's neighbour highlight (issue #224).
 
 Selecting a node rings the nodes at the other end of its edges, dashed for

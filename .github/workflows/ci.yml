@@ -75,6 +75,11 @@ jobs:
       - name: Type check (mypy)
         run: uv run mypy orionbelt_ontology_builder tests app.py ontology_manager.py templates.py
 
+      # Every file states its licence and copyright: an SPDX header in code,
+      # REUSE.toml for the rest. A new code file without a header fails here.
+      - name: Licensing (reuse)
+        run: uv run reuse lint
+
       - name: Test (pytest)
         run: uv run pytest
 

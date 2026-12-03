@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The SPARQL page remembers the query and the editor choice (issue #388).
 
 Both are kept where the viz settings and the language packs are kept: the local

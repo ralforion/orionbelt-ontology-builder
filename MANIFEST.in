@@ -5,5 +5,7 @@ include CHANGELOG.md
 include CLA.md
 include CONTRIBUTING.md
 include MANIFEST.in
+include REUSE.toml
+recursive-include LICENSES *.txt
 recursive-include orionbelt_ontology_builder *.py *.png *.ttl *.owl *.rdf *.txt *.md *.html *.js *.css
 recursive-include tests *.py

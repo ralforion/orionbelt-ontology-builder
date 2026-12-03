@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Compatibility shim — re-exports the OntologyManager package module.
 
 Existing code (and tests) that imports `from ontology_manager import ...`

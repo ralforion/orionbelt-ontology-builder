@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The camera holds still when the graph only gains nodes (issue #314).
 
 Adding a subclass rebuilds the graph with the same layout generation, so the

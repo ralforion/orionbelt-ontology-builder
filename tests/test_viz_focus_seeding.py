@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """What "Focus on one node" starts from when it is switched on (issue #224).
 
 Seeding from the class selection is right when that selection is a narrowing the

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The graph canvas always fits the window; there is no fixed-height mode (#347).
 
 "Fit to window" used to be a checkbox, with a Graph Height slider behind it. A

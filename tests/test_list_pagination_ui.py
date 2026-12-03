@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Pagination coverage for the other per-item list views (issue #146).
 
 Classes are covered in test_classes_page_ui.py; these exercise the same shared

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Query and edit operations on the working ontology, for the HTTP API.
 
 Plain Python on purpose: no web framework and no Streamlit here, so the same

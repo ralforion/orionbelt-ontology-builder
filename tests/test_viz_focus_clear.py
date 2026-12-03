@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Clearing the "Focus node(s)" picker leaves focus mode (issue #335).
 
 The picker could not be emptied: with the mode on and no seeds, the render

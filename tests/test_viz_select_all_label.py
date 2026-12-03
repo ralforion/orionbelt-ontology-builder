@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The "Select all" button states how many it would restore you to.
 
 Whether the button is live is decided by ``disabled=not _narrowed``, and its only

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run one SPARQL query on Oxigraph in its own process.
 
 Started by :func:`orionbelt_ontology_builder.sparql_oxigraph.run` as

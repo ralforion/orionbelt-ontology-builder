@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A single-choice picker whose search ranks by the case you type (issue #468).
 
 Streamlit's selectbox ranks a search case-insensitively, so options that differ

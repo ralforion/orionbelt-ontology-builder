@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Language Packs tab: making, switching and deleting a pack (issue #252).
 
 The pack's rows are a ``data_editor``, which AppTest cannot type into, so what

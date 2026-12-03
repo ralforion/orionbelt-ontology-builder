@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Names are unique across entity kinds, not just within one (issue #279).
 
 A class, a property, an individual and a SKOS concept of the same name are one

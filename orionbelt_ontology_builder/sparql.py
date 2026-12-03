@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Read-only SPARQL querying with a wall-clock deadline and a row cap.
 
 The query console hands rdflib a string a user typed, so two things have to be

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The HTTP API: a thin FastAPI layer over :class:`~.service.OntologyService`.
 
 Everything under ``/v1`` needs ``Authorization: Bearer <token>``, except

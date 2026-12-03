@@ -10,8 +10,13 @@ license = "BUSL-1.1"
 # PEP 639. Both reach the wheel as dist-info/licenses/, which is where a consumer
 # of the built artifact looks. MANIFEST.in governs the sdist only, so listing the
 # notices there alone left the wheel without them, and the licence texts inside
-# the package pointing at a file that was not in it.
-license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+# the package pointing at a file that was not in it. The logo terms come along
+# because the wheel ships the logos, and they are not under BUSL-1.1.
+license-files = [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSES/LicenseRef-RALFORION-Logo.txt",
+]
 requires-python = ">=3.12"
 authors = [{name = "Ralf Becher, RALFORION d.o.o.", email = "info@ralforion.com"}]
 keywords = ["ontology", "owl", "rdf", "rdflib", "streamlit", "semantic-web", "knowledge-graph"]
@@ -93,6 +98,11 @@ dev = [
     "pytest-cov>=4.0",
     "ruff==0.17.6",
     "mypy==2.4.1",
+    # `reuse lint` in CI (REUSE.toml, LICENSES/). The extra gives it a module to
+    # detect file encodings with, without which it stops before reading anything
+    # wherever libmagic is missing (macOS). GPL-3.0-or-later, a dev tool only:
+    # it reaches neither the wheel's dependencies nor the image.
+    "reuse[charset-normalizer]==6.2.0",
 ]
 
 [project.urls]

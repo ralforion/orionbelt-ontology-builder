@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The findings table both the Quality and the SHACL sections show.
 
 One filterable table instead of an expander per rule: it sorts and filters,
