@@ -100,6 +100,26 @@ def test_sparql_is_read_only(service):
         service.sparql("INSERT DATA { <urn:a> <urn:b> <urn:c> }")
 
 
+def test_sparql_cells_are_typed_json(client):
+    """A count is a JSON number, an IRI its full text, unbound null: an agent
+    reads them as they are, not by parsing the table's text."""
+
+    def rows(query):
+        response = client.post("/v1/sparql", json={"query": query})
+        assert response.status_code == 200, response.text
+        return response.json()["rows"]
+
+    assert rows("SELECT (COUNT(?c) AS ?n) WHERE { ?c a owl:Class }") == [[3]]
+    assert rows(
+        "SELECT ?c ?label ?comment WHERE { ?c a owl:Class OPTIONAL { ?c "
+        "rdfs:label ?label } OPTIONAL { ?c rdfs:comment ?comment } } ORDER BY ?c"
+    ) == [
+        [f"{BASE}Agent", "Agent", None],
+        [f"{BASE}Organization", None, None],
+        [f"{BASE}Person", "Person", "A human being"],
+    ]
+
+
 # -- service: changing ----------------------------------------------------
 
 

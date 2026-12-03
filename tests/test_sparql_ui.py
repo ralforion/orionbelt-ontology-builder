@@ -228,7 +228,12 @@ def test_the_property_path_examples_reach_past_one_step():
 
     def pairs(name):
         result = sparql.run_query(om.graph, EXAMPLE_QUERIES[name])
-        return {tuple(cell.split(":")[-1] for cell in row) for row in result.rows}
+        return {
+            tuple(
+                sparql.format_term(cell, result.prefixes).split(":")[-1] for cell in row
+            )
+            for row in result.rows
+        }
 
     ancestors = pairs("Ancestors at any depth (property path)")
     assert {("A", "B"), ("A", "C"), ("B", "C")} <= ancestors
@@ -531,7 +536,12 @@ def test_the_custom_relation_examples_follow_the_links():
 
     def pairs(name):
         result = sparql.run_query(om.graph, EXAMPLE_QUERIES[name])
-        return {tuple(cell.split(":")[-1] for cell in row) for row in result.rows}
+        return {
+            tuple(
+                sparql.format_term(cell, result.prefixes).split(":")[-1] for cell in row
+            )
+            for row in result.rows
+        }
 
     assert pairs("Custom relations") == {
         ("Pnt", "nextItem", "Step1"),

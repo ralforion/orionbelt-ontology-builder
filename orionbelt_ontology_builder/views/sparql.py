@@ -511,6 +511,8 @@ def _show_on_graph_button(result: sparql.QueryResult) -> None:
 
 
 def _render_select_result(result: sparql.QueryResult) -> None:
+    import pandas as pd
+
     if not result.rows:
         # Only an empty result that actually finished matched nothing. A query
         # stopped by the deadline produced no rows *yet*, and telling the user
@@ -518,9 +520,12 @@ def _render_select_result(result: sparql.QueryResult) -> None:
         if not result.timed_out:
             _matched_nothing()
         return
+    # pd.array gives each column a nullable type, so a column of numbers stays
+    # numeric with an unbound cell in it rather than turning into floats.
+    table = sparql.table_columns(result)
     with sized_table():
         st.dataframe(
-            [dict(zip(result.columns, row, strict=False)) for row in result.rows],
+            pd.DataFrame({name: pd.array(cells) for name, cells in table.items()}),
             use_container_width=True,
             hide_index=True,
         )

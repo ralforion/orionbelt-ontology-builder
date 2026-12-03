@@ -261,7 +261,13 @@ async def sparql_query(
     query: str, max_rows: int = 200, timeout_seconds: float = 10.0
 ) -> dict[str, Any]:
     """Run a read-only SPARQL query (SELECT, ASK, CONSTRUCT, DESCRIBE). The
-    ontology's prefixes are predeclared. Updates and SERVICE are refused."""
+    ontology's prefixes are predeclared. Updates and SERVICE are refused.
+
+    Each cell of ``rows`` is typed: an IRI is its full text, a blank node
+    ``_:label``, a number a JSON number, an xsd:boolean a JSON boolean, a plain
+    string a JSON string, and an unbound variable null. A language-tagged
+    literal is ``{"value", "lang"}`` and any other typed literal
+    ``{"value", "datatype"}``."""
     return await _call(
         "POST",
         "/sparql",

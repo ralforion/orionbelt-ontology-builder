@@ -65,10 +65,11 @@ import re
 import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-from math import prod
+from decimal import Decimal
+from math import isfinite, prod
 from typing import Any, cast
 
-from rdflib import BNode, Graph, Literal, URIRef, Variable
+from rdflib import XSD, BNode, Graph, Literal, URIRef, Variable
 from rdflib.plugins.sparql.algebra import translateQuery
 from rdflib.plugins.sparql.parser import parseQuery, parseUpdate
 from rdflib.plugins.sparql.sparql import Query
@@ -416,7 +417,7 @@ def query_form(query: Query) -> str:
 
 
 def format_term(term: Node | None, prefixes: list[tuple[str, str]]) -> str:
-    """Render one result term for a table cell.
+    """Render one result term as text for the page's table.
 
     Shortens URIs against ``prefixes`` (longest namespace first, so the most
     specific binding wins). Deliberately does not go through rdflib's
@@ -442,6 +443,76 @@ def format_term(term: Node | None, prefixes: list[tuple[str, str]]) -> str:
     return "" if term is None else str(term)
 
 
+#: A whole number this large does not fit a numeric table column (64 bits),
+#: so its column is shown as text rather than rounded.
+_TABLE_INT_LIMIT = 2**63
+
+
+def term_number(term: Node | None) -> int | float | None:
+    """A numeric literal's value as a Python number: an int for the integer
+    types, a float for decimal, float and double. None for any other term, for
+    an ill-typed number, and for NaN and the infinities, which neither a JSON
+    number nor a numeric column can hold."""
+    if not isinstance(term, Literal):
+        return None
+    value = term.value
+    # An exact type test: xsd:boolean values are bools, and bool is an int.
+    if type(value) is int:
+        return value
+    if type(value) in (float, Decimal):
+        number = float(value)
+        return number if isfinite(number) else None
+    return None
+
+
+def _table_number(term: Node | None) -> int | float | None:
+    """:func:`term_number`, or None for a whole number too large for a numeric
+    table column."""
+    number = term_number(term)
+    if type(number) is int and abs(number) >= _TABLE_INT_LIMIT:
+        return None
+    return number
+
+
+def json_cell(term: Node | None) -> Any:
+    """One result term as JSON, for the API: typed, so a client need not parse
+    the text of a cell to use it.
+
+    An IRI is its full text and a blank node ``_:label``. A number is a JSON
+    number, an ``xsd:boolean`` a JSON boolean, and a plain or ``xsd:string``
+    literal a JSON string. A literal with a language tag is ``{"value",
+    "lang"}``, and any other literal (a date, say, or an ill-typed number)
+    ``{"value", "datatype"}`` with the datatype's full IRI. Unbound is null.
+    """
+    if term is None:
+        return None
+    if isinstance(term, BNode):
+        return f"_:{term}"
+    if not isinstance(term, Literal):
+        return str(term)
+    if term.language:
+        return {"value": str(term), "lang": term.language}
+    if term.datatype is None or term.datatype == XSD.string:
+        return str(term)
+    number = term_number(term)
+    if number is not None:
+        return number
+    if term.datatype == XSD.boolean and not term.ill_typed:
+        return bool(term.value)
+    return {"value": str(term), "datatype": str(term.datatype)}
+
+
+def csv_cell(term: Node | None) -> str:
+    """One result term as a field of the SPARQL 1.1 CSV results format: an IRI
+    in full, a literal's text without its tag or datatype, a blank node as
+    ``_:label``, and an unbound variable as an empty field."""
+    if term is None:
+        return ""
+    if isinstance(term, BNode):
+        return f"_:{term}"
+    return str(term)
+
+
 def sorted_prefixes(graph: Graph) -> list[tuple[str, str]]:
     """The graph's prefix bindings, longest namespace first."""
     return sorted(
@@ -461,13 +532,15 @@ class QueryResult:
 
     form: str
     columns: list[str] = field(default_factory=list)
-    rows: list[list[str]] = field(default_factory=list)
+    #: The terms each row binds, in column order, None where a variable is
+    #: unbound: typed, so each use formats them its own way (the table,
+    #: :func:`rows_to_csv`, :func:`json_cell`).
+    rows: list[list[Node | None]] = field(default_factory=list)
     ask: bool | None = None
     graph: Graph | None = None
-    #: The URIs each row names, in column order and once each, for showing a
-    #: result on the graph (issue #395). Kept beside ``rows`` because those are
-    #: display text: a prefixed name cannot be matched back to a node.
-    row_uris: list[list[str]] = field(default_factory=list)
+    #: The source graph's prefix bindings when the query ran, longest
+    #: namespace first, for :func:`format_term`.
+    prefixes: list[tuple[str, str]] = field(default_factory=list)
     #: The identifier of the graph the query ran against, so a result kept on
     #: the page can be told apart from the ontology that replaced its source
     #: (issue #395). Taken when the query runs, not when the result is used.
@@ -485,10 +558,44 @@ class QueryResult:
     def row_count(self) -> int:
         return len(self.rows)
 
+    @property
+    def row_uris(self) -> list[list[str]]:
+        """The URIs each row names, in column order and once each, for showing
+        a result on the graph (issue #395)."""
+        return [_uris_in(row) for row in self.rows]
+
 
 def _uris_in(terms) -> list[str]:
     """The URIs among ``terms``, in order and once each."""
     return list(dict.fromkeys(str(t) for t in terms if isinstance(t, URIRef)))
+
+
+#: A cell of the page's table: a number, display text, or None for unbound.
+TableCell = str | int | float | None
+
+
+def table_columns(result: QueryResult) -> dict[str, list[TableCell]]:
+    """The result's columns for the page's table, by name.
+
+    A column whose bound values are all numbers holds numbers, so it sorts and
+    aligns as one; any other column holds :func:`format_term`'s text. An
+    unbound cell is None, which the table shows apart from an empty string.
+    """
+    table: dict[str, list[TableCell]] = {}
+    for i, name in enumerate(result.columns):
+        cells = [row[i] for row in result.rows]
+        numbers: list[TableCell] = [_table_number(term) for term in cells]
+        if any(term is not None for term in cells) and all(
+            (term is None) == (number is None)
+            for term, number in zip(cells, numbers, strict=True)
+        ):
+            table[name] = numbers
+        else:
+            table[name] = [
+                None if term is None else format_term(term, result.prefixes)
+                for term in cells
+            ]
+    return table
 
 
 def run_query(
@@ -515,25 +622,26 @@ def run_query(
     timeout_seconds = max(
         MIN_TIMEOUT_SECONDS, min(float(timeout_seconds), MAX_TIMEOUT_SECONDS)
     )
-    prefixes = sorted_prefixes(graph)
     prepared = prepare(query_text, dict(graph.namespaces()))
     form = query_form(prepared.query)
 
     started = time.monotonic()
     deadline = started + timeout_seconds
-    result = QueryResult(form=form, source_graph=str(graph.identifier))
+    result = QueryResult(
+        form=form,
+        source_graph=str(graph.identifier),
+        prefixes=sorted_prefixes(graph),
+    )
     if engine == ENGINE_OXIGRAPH or (
         engine == ENGINE_AUTO and len(graph) >= OXIGRAPH_MIN_TRIPLES
     ):
-        note = _on_oxigraph(
-            graph, query_text, prepared, prefixes, deadline, max_rows, result
-        )
+        note = _on_oxigraph(graph, query_text, prepared, deadline, max_rows, result)
         if note is None:
             result.engine = ENGINE_OXIGRAPH
             result.elapsed = time.monotonic() - started
             return result
         result.engine_note = note
-    _on_rdflib(graph, prepared, prefixes, deadline, max_rows, result)
+    _on_rdflib(graph, prepared, deadline, max_rows, result)
     result.elapsed = time.monotonic() - started
     return result
 
@@ -542,7 +650,6 @@ def _on_oxigraph(
     graph: Graph,
     query_text: str,
     prepared: PreparedQuery,
-    prefixes: list[tuple[str, str]],
     deadline: float,
     max_rows: int,
     result: QueryResult,
@@ -563,7 +670,7 @@ def _on_oxigraph(
         answer = sparql_oxigraph.run(
             nt,
             query_text,
-            dict(prefixes),
+            dict(result.prefixes),
             deadline=deadline,
             max_rows=max_rows,
             spellings=spellings,
@@ -579,8 +686,7 @@ def _on_oxigraph(
         result.graph = _bound_like(graph)
         for triple in answer.triples:
             result.graph.add(triple)
-            result.rows.append([format_term(t, prefixes) for t in triple])
-            result.row_uris.append(_uris_in(triple))
+            result.rows.append(list(triple))
     else:
         position = {name: i for i, name in enumerate(answer.variables)}
         columns = ordered_vars(
@@ -590,9 +696,7 @@ def _on_oxigraph(
         )
         result.columns = [str(v) for v in columns]
         for row in answer.rows:
-            values = [row[position[str(v)]] for v in columns]
-            result.rows.append([format_term(t, prefixes) for t in values])
-            result.row_uris.append(_uris_in(values))
+            result.rows.append([row[position[str(v)]] for v in columns])
     return None
 
 
@@ -639,7 +743,6 @@ def _bound_like(graph: Graph) -> Graph:
 def _on_rdflib(
     graph: Graph,
     prepared: PreparedQuery,
-    prefixes: list[tuple[str, str]],
     deadline: float,
     max_rows: int,
     result: QueryResult,
@@ -668,8 +771,7 @@ def _on_rdflib(
                     result.timed_out = True
                     break
                 built.add(triple)
-                result.rows.append([format_term(t, prefixes) for t in triple])
-                result.row_uris.append(_uris_in(triple))
+                result.rows.append(list(triple))
             result.graph = built
         else:
             # Stable column order: rdflib derives SELECT * from a set, so the
@@ -688,10 +790,7 @@ def _on_rdflib(
                 # A SELECT result iterates ResultRow, which the union type on
                 # Result.__iter__ (shared with ASK and CONSTRUCT) does not say.
                 bindings = cast(ResultRow, row)
-                result.rows.append(
-                    [format_term(bindings[v], prefixes) for v in columns]
-                )
-                result.row_uris.append(_uris_in(bindings[v] for v in columns))
+                result.rows.append([bindings[v] for v in columns])
     except QueryTimeout:
         result.timed_out = True
     except QueryError:
@@ -702,13 +801,15 @@ def _on_rdflib(
         raise QueryError(str(exc), engine_text=True) from exc
 
 
-def rows_to_csv(columns: list[str], rows: list[list[str]]) -> str:
-    """Result rows as CSV text, for download."""
+def rows_to_csv(columns: list[str], rows: list[list[Node | None]]) -> str:
+    """Result rows in the SPARQL 1.1 CSV results format, for download: what
+    another tool can read without this ontology's prefixes (see
+    :func:`csv_cell`)."""
     import csv
     import io
 
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(columns)
-    writer.writerows(rows)
+    writer.writerows([csv_cell(term) for term in row] for row in rows)
     return buffer.getvalue()
