@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The dashboard's overview of an ontology (``overview.py``)."""
 
 from collections import Counter

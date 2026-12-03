@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Built-in ontology templates for bootstrapping new ontologies."""
 
 import hashlib

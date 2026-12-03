@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run one pySHACL validation in its own process.
 
 Started by :func:`orionbelt_ontology_builder.shacl._in_worker` as

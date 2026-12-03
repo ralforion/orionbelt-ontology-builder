@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The node options panel must stay open while you edit the filter (issue #267).
 
 Streamlit's expander resets its open/closed state to the ``expanded`` argument

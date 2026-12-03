@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The stylesheet names no hook that cannot match (issue #368 follow-up).
 
 Streamlit's DOM is internal and moves: the 1.62 pin rebuilt the widgets on

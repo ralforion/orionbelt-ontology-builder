@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Settings from a ``.env`` file, for the console launcher and the MCP server.
 
 Every setting they read from the environment can also go in a ``.env`` file,

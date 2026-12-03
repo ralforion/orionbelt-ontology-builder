@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The picker whose search ranks by the case you type (issue #468).
 
 The ranking lives in the browser (``lib/case_picker/case_picker.js``), so it is

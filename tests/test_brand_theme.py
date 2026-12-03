@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guard the brand-colour fallback CSS.
 
 Streamlit's built-in theme presets (the Appearance / theme picker, and Streamlit

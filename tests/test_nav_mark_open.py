@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Navigation-open helpers set the single active-card value (issue #147).
 
 Search, graph-click, and "Open full editor" navigation open a card directly

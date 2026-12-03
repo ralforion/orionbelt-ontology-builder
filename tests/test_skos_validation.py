@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """One test per SKOS validation check (WS-1).
 
 `validate_skos` used to check five things. These cover what it checks now, one

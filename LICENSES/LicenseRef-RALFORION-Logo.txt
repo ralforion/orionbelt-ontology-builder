@@ -1,0 +1,14 @@
+RALFORION and OrionBelt Logos
+
+Copyright RALFORION d.o.o. All rights reserved.
+
+The RALFORION and OrionBelt names and logos identify RALFORION d.o.o. and its
+products. The logo files in this repository are not part of the Licensed Work,
+are not licensed under the Business Source License 1.1 or any other license
+that covers this repository, and do not convert to the Change License.
+
+You may keep these files, unmodified, in copies of this repository and of the
+packages and container images built from it, as far as the repository's
+license allows you to make those copies. No other right to use, copy, modify
+or distribute them is granted, and nothing here grants any right in the
+RALFORION or OrionBelt names, logos or trademarks.

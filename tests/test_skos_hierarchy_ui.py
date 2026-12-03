@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The concept hierarchy is one text block, like the class tree (WP3)."""
 
 from streamlit.testing.v1 import AppTest

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Every third-party work we redistribute ships its licence text.
 
 The wheel carries a vendored copy of vis-network and seven third-party
@@ -79,6 +83,109 @@ def test_every_bundled_third_party_file_is_accounted_for():
         assert licence in notices, f"{licence} is not stated in THIRD_PARTY_NOTICES.md"
 
 
+#: The notices' name for each licence, as the SPDX identifier REUSE.toml uses.
+#: SPDX has none for the W3C Document License (2015); W3C-20150513 is the W3C
+#: Software and Document License, a different text.
+SPDX_IDS = {
+    "CC BY 1.0": "CC-BY-1.0",
+    "CC BY 3.0": "CC-BY-3.0",
+    "CC BY 4.0": "CC-BY-4.0",
+    "W3C Document License": "LicenseRef-W3C-Document-License-2015",
+    "MIT": "MIT",
+    "Apache-2.0": "Apache-2.0",
+}
+
+
+#: The copyright holders REUSE.toml must name for each third-party file, by
+#: path from the repository root. A REUSE.toml table gives every file it
+#: matches every holder it lists, so two works sharing a table would each be
+#: credited with the other's authors. Licence texts two works share are
+#: credited to the licence's author. Files named LICENSE* are not listed:
+#: reuse skips them, as the REUSE specification says.
+_P = PKG.name
+_VIS = {"2011-2017 Almende B.V.", "2017-2019 visjs contributors"}
+_SKOHUB = {"skohub-io contributors"}
+_FOAF = {"2000-2014 Dan Brickley and Libby Miller"}
+_PIZZA = (
+    "Nick Drummond, Alan Rector, Matthew Horridge, Chris Wroe, "
+    "Robert Stevens (University of Manchester)"
+)
+_GUFO = "2020 João Paulo A. Almeida, Giancarlo Guizzardi, Tiago Sales, Ricardo Falbo"
+_OXIGRAPH = {"2018 Oxigraph developers"}
+HOLDERS = {
+    f"{_P}/lib/graph_viewer/vis-network.min.js": _VIS,
+    f"{_P}/licenses/MIT-vis-network.txt": _VIS,
+    f"{_P}/shapes/skos/skos.shacl.ttl": _SKOHUB,
+    f"{_P}/shapes/skos/skos.bestPractice.shacl.ttl": _SKOHUB,
+    f"{_P}/licenses/Apache-2.0-skohub-shapes.txt": _SKOHUB,
+    f"{_P}/samples/foaf.rdf": _FOAF,
+    f"{_P}/licenses/CC-BY-1.0.txt": _FOAF,
+    f"{_P}/samples/goodrelations.owl": {"Martin Hepp"},
+    f"{_P}/samples/pizza.owl": {_PIZZA},
+    f"{_P}/licenses/CC-BY-3.0.txt": {"Creative Commons Corporation"},
+    f"{_P}/samples/prov-o.ttl": {"2011-2013 W3C (MIT, ERCIM, Keio, Beihang)"},
+    f"{_P}/samples/wine.owl": {"2004 W3C (MIT, ERCIM, Keio)"},
+    f"{_P}/licenses/W3C-Document-License.txt": {"2015 W3C (MIT, ERCIM, Keio, Beihang)"},
+    f"{_P}/samples/gist/gistCore14.1.0.ttl": {"Semantic Arts"},
+    f"{_P}/samples/gufo/gufo.ttl": {_GUFO},
+    "docker/licenses/pyoxigraph-LICENSE-APACHE.txt": _OXIGRAPH,
+    "docker/licenses/pyoxigraph-LICENSE-MIT.txt": _OXIGRAPH,
+    "docker/licenses/streamlit-Apache-2.0.txt": {
+        "Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)"
+    },
+}
+
+
+@pytest.fixture(scope="module")
+def reuse_report() -> dict[str, tuple[set[str], set[str]]]:
+    """Each file's licences and copyright holders, as `reuse spdx` reports them."""
+    report = subprocess.run(
+        [sys.executable, "-m", "reuse", "spdx"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    found: dict[str, tuple[set[str], set[str]]] = {}
+    for block in report.split("\n\n"):
+        name = re.search(r"^FileName: \./(.+)$", block, re.MULTILINE)
+        if name:
+            licences = set(
+                re.findall(r"^LicenseInfoInFile: (.+)$", block, re.MULTILINE)
+            )
+            text = re.search(
+                r"^FileCopyrightText: <text>(.*?)</text>",
+                block,
+                re.DOTALL | re.MULTILINE,
+            )
+            holders = set(
+                re.findall(r"SPDX-FileCopyrightText: (.+)", text[1] if text else "")
+            )
+            found[name[1]] = (licences, holders)
+    return found
+
+
+def test_reuse_gives_every_bundled_file_the_licence_the_notices_name(reuse_report):
+    """REUSE.toml labels every file without a header BUSL-1.1 unless a later
+    table says otherwise, so a third-party file its tables miss passes
+    `reuse lint` as our own work. The notices know which files are not."""
+    for rel, (_, licence) in BUNDLED.items():
+        path = f"{PKG.name}/{rel}"
+        licences = reuse_report.get(path, (None, None))[0]
+        assert licences == {SPDX_IDS[licence]}, (
+            f"REUSE gives {path} {licences}; the notices say {licence}"
+        )
+
+
+def test_reuse_credits_each_third_party_file_to_its_own_authors(reuse_report):
+    """Every holder a file is credited to is one of its own, and none is missing."""
+    missing = {f"{PKG.name}/{rel}" for rel in BUNDLED} - HOLDERS.keys()
+    assert not missing, f"no expected copyright holders for {sorted(missing)}"
+    for path, holders in HOLDERS.items():
+        found = reuse_report.get(path, (None, None))[1]
+        assert found == holders, f"REUSE credits {path} to {found}, not {holders}"
+
+
 def _build_wheel(out_dir: Path) -> Path | None:
     """Build a wheel into ``out_dir``, or None when no builder is available.
 
@@ -124,8 +231,10 @@ def test_the_project_declares_the_right_spdx_licence(wheel_names, tmp_path_facto
         meta = zf.read(
             next(n for n in zf.namelist() if n.endswith("METADATA"))
         ).decode()
-    assert "License-Expression: BUSL-1.1" in meta, (
-        "the wheel does not declare BUSL-1.1 as an SPDX expression"
+    # The logos ship in the wheel and are not BUSL-1.1, and the expression
+    # describes the archive, so it names their terms too.
+    assert "License-Expression: BUSL-1.1 AND LicenseRef-RALFORION-Logo\n" in meta, (
+        "the wheel does not declare BUSL-1.1 and the logo terms as an SPDX expression"
     )
     assert "Classifier: License ::" not in meta, (
         "a License classifier alongside a PEP 639 expression is rejected by PyPI"
@@ -139,6 +248,16 @@ def test_the_notices_reach_the_wheel(wheel_names):
     assert any(n.endswith("THIRD_PARTY_NOTICES.md") for n in wheel_names), (
         "THIRD_PARTY_NOTICES.md is not in the wheel"
     )
+
+
+def test_the_logo_terms_reach_the_wheel(wheel_names):
+    """The wheel ships the logos (assets/, favicon.png), which are not under
+    BUSL-1.1. Someone who installs from PyPI never sees the repository's
+    LICENSES/, so the text that says what they may do with them comes along."""
+    assert any(
+        n.endswith("licenses/LICENSES/LicenseRef-RALFORION-Logo.txt")
+        for n in wheel_names
+    ), "the logo terms are not in the wheel"
 
 
 def test_every_licence_text_reaches_the_wheel(wheel_names):

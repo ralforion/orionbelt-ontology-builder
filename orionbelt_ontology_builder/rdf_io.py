@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Parse RDF into an rdflib graph, through Oxigraph where that gives rdflib's result.
 
 rdflib's Turtle and N-Triples parsers are pure Python: a 213k-triple file took

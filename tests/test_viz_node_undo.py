@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Undo for the Node options panel (issue #491).
 
 Every control that edits the node filters, the focus seeds or focus mode takes

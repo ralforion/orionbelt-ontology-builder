@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Integration tests against real-world sample ontologies.
 
 Tests import, parsing, validation, search, diff, and export round-trip

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """SHACL: shapes kept in the ontology, shapes added to it, and checks against them.
 
 SHACL is closed-world validation of *data*: a missing value is a violation,

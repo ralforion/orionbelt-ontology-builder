@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The local HTTP API onto the working ontology, and what it is built from.
 
 * :mod:`.service` — the query and edit operations, on any

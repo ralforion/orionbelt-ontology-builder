@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run the reasoning closure in a worker process.
 
 owlrl's RDFS closure takes minutes on a 43k-triple ontology, and the closure

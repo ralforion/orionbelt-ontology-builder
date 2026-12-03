@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guards for the graph viewer's fullscreen behaviour (issue #189).
 
 Both invariants here are only observable in a real browser, so they are pinned at

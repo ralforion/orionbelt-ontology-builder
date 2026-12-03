@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Editing a relation in place, rather than delete-and-recreate (issue #152)."""
 
 import pytest

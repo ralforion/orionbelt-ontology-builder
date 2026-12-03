@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """SPARQL on a large ontology runs on Oxigraph, in a worker killed at the deadline.
 
 The engine is chosen by size, so most tests lower the threshold rather than

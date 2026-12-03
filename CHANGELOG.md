@@ -7,6 +7,11 @@ their sections are named as they were then.
 
 ## [Unreleased]
 
+### Added
+
+- **Every file states its license and copyright, in the form the REUSE specification sets out** (#582). Code files carry an SPDX header, `REUSE.toml` covers the rest (data, docs, images), and `LICENSES/` holds each license text they name. Third-party files are labelled with their own licenses, as THIRD_PARTY_NOTICES.md lists them, and a test holds the two together. CI runs `reuse lint`, so a new file without that information fails the build. The sdist carries `REUSE.toml` and `LICENSES/`.
+- **The OrionBelt and RALFORION logos are marked as not licensed** (#582). The two OrionBelt logos, the RALFORION logo and the favicon are all rights reserved under `LicenseRef-RALFORION-Logo`, rather than falling under BUSL-1.1 and converting to Apache-2.0 at the Change Date. The text allows keeping them, unmodified, in copies of the repository, the packages and the image. The wheel carries it next to LICENSE, and its license expression names it: `BUSL-1.1 AND LicenseRef-RALFORION-Logo`.
+
 ### Fixed
 
 - **The Docker image declares its license** (#581). Its `org.opencontainers.image.licenses` label read `NOASSERTION`: the publish workflow copied the license GitHub detects, and GitHub does not recognize BUSL-1.1. The workflow and the Dockerfile now set `BUSL-1.1`, so a locally built image carries it too.

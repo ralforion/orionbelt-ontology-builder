@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Findings as files: JSON for tools, CSV for spreadsheets.
 
 Both carry every finding with its evidence. JSON adds what produced them (the

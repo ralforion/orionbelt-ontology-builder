@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Saving and loading the Node options panel as a file (issue #485).
 
 Driven through session state directly, as the panel's own callbacks are: the

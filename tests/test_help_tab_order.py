@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tab walks field to field, and the help text comes along (issue #383).
 
 A help tooltip renders as a real button, and since Streamlit 1.62 rebuilt the

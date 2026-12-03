@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Where the UI source lives, for the tests that read it rather than run it.
 
 ``app.py`` was split into ``ui.py``, a ``views`` package and the shell, so a

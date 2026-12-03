@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """General SHACL: shapes in the ontology, shapes added to it, checks against them."""
 
 import time

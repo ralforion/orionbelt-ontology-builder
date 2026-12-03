@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Pasting a whole triple into the search box narrows to that one row (issue #170).
 
 The single-word search from issue #148 keeps working; see

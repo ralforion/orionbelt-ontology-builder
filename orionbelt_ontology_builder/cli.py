@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Console entry point for launching the OrionBelt Streamlit app.
 
 Exposed as the ``orionbelt-ontology-builder`` command (see

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """MCP server for the OrionBelt Ontology Builder: ask the ontology, and grow it.
 
 A separate process beside the app, and only a client of the app's HTTP API

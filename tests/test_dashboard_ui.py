@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Dashboard page: its Overview and Settings, and the charts it draws."""
 
 from rdflib import URIRef

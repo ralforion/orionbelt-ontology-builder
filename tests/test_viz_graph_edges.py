@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Every graph edge must connect two nodes the builder emitted (issue #200).
 
 The builder does not validate edge endpoints — an edge naming a node that was

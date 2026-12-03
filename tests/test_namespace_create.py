@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for creating entities in a chosen namespace (issue #87, part A)."""
 
 from ontology_manager import OntologyManager

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Loose time budgets on a 50k-class ontology (213k triples).
 
 Marked ``slow`` and deselected by default: building the ontology alone takes

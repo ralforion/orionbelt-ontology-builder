@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Parsing through Oxigraph gives exactly rdflib's result, or rdflib parses.
 
 A load must never differ by which parser ran: the same triples (blank nodes

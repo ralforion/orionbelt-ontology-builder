@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The SPARQL page runs a query, reports limits, and refuses to write.
 
 The engine's own guarantees are covered in test_sparql.py; these check that the

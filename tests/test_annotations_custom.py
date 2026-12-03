@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Custom annotation types: a predicate the user invents is usable and declared,
 and an unusable one is reported rather than minted into a broken URI (issue #161).
 """

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The RDFS closure, computed natively instead of by owlrl.
 
 owlrl applies its rules by walking every triple of the graph once per cycle,

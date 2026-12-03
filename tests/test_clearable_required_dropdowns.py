@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Required dropdowns can be cleared, and say so when they are.
 
 Clearing one was already possible by selecting its text and deleting it, but

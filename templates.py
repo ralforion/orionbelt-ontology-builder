@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Compatibility shim — re-exports the templates package module."""
 
 from orionbelt_ontology_builder.templates import *

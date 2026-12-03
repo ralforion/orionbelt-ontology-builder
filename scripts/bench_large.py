@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Time what decides whether a large ontology is usable in the builder.
 
     uv run python scripts/bench_large.py [--sizes 10000 50000] [--no-samples]

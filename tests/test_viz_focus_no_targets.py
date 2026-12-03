@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Focus mode with nothing focusable still renders (PR #261 review P1).
 
 Focus mode is a persisted setting and the entity-type toggles are another, so

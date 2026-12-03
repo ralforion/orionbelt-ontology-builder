@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Applying reasoning reaches a fixpoint and leaves only writable RDF, in the
 app's process or in a worker."""
 

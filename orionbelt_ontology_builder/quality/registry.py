@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The rule catalogue: what each rule is, where it applies, how it runs."""
 
 from __future__ import annotations

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Start one of the package's worker modules in its own Python process.
 
 The SHACL check (:mod:`.shacl_worker`), the reasoning closure

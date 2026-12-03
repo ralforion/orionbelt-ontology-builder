@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Editing an annotation from the Visualization graph (issue #223).
 
 An annotation has no URI of its own, so a graph node can only point back at it

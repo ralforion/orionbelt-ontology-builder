@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guards for the graph viewer's first-frame background (issue #372).
 
 Streamlit replaces the component's document whenever a panel is toggled, and a

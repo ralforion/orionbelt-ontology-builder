@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run a SPARQL query on Oxigraph, in a worker process killed at the deadline.
 
 rdflib evaluates SPARQL in pure Python; on a 213k-triple ontology the

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for View Classes pagination bounds (issue #140)."""
 
 from orionbelt_ontology_builder.app import _page_bounds

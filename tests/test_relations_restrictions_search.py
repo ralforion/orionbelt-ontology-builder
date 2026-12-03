@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Search + sort helpers for Relations and Restrictions (issue #148)."""
 
 from orionbelt_ontology_builder.app import (

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Built-in SHACL shapes: valid, safe, and in agreement with the Python rules."""
 
 import pytest

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The intro shown to someone with nothing loaded yet.
 
 It says what the app is on a first visit and then gets out of the way. Both

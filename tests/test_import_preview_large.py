@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Previewing the import of a large ontology (reported on streamlit.app with a
 273k-triple file: Preview Import ran for minutes and seemed to do nothing)."""
 

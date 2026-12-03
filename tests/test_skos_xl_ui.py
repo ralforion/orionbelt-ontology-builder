@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """SKOS-XL labels on the SKOS page: the concept editor and the SKOS-XL section."""
 
 from streamlit.testing.v1 import AppTest

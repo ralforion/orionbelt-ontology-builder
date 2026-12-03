@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Triples layer draws what nothing else draws.
 
 "Show all RDF triples for visible nodes" used to mean *all* of them, including

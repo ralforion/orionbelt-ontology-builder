@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """What a modifier-click on a graph node does to the focus.
 
 Ctrl/Cmd-click adds the node to the focus (issue #56); Alt-click focuses on it

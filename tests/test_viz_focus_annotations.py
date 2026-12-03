@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Annotations in focus mode (issue #272).
 
 An annotation node hangs off the one entity it annotates and leads nowhere else,

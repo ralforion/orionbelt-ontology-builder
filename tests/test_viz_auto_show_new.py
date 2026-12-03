@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Choosing whether new entities join a narrowed filter (issue #326).
 
 A narrowed filter is a view the user built, so an entity created afterwards

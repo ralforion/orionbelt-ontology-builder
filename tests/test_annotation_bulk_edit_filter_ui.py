@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Past a size, Bulk Edit builds its table only for what a filter names (WP3)."""
 
 from streamlit.testing.v1 import AppTest

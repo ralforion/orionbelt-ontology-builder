@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Adding a class *above* the selected one, from the graph (issue #327).
 
 The panel could only ever grow a hierarchy downwards: everything it creates

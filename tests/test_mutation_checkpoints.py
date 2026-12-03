@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Every graph mutation must checkpoint (issue #190 investigation).
 
 ``save_checkpoint()`` is where ``_ont_mutation_count`` is bumped (through

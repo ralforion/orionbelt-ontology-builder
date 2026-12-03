@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A colour of the user's own for a property's edges on the graph (issue #160).
 
 Every kind of edge has one colour, so two object properties, or two custom

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Time the quality rules: every rule on, on the bundled samples and on
 generated ontologies of growing size.
 

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The native RDFS closure is owlrl's, only faster (large ontologies WP4).
 
 owlrl run to a fixpoint (``_owlrl_fixpoint``) is the reference: on every

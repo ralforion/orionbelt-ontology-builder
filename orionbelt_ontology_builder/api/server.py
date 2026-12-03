@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run the HTTP API in a thread of the Streamlit process, once per process.
 
 Off unless asked for: ``ORIONBELT_API=1`` (the ``--api`` launcher flag sets

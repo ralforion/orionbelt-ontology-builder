@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for custom/arbitrary URI editing and cross-ontology linking to
 external URIs (issue #87, part B).
 

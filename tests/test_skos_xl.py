@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Authoring SKOS-XL labels: adding, editing, removing and converting them.
 
 A SKOS-XL label is a resource (``skosxl:Label``) with exactly one

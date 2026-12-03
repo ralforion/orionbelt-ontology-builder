@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guards for the room above the canvas (issue #381).
 
 The canvas fits itself to whatever is left below the controls, so every pixel

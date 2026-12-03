@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Dropdown search ranks the entity you typed first.
 
 The entity pickers are ``case_picker`` components, whose search runs in the

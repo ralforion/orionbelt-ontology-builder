@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The Source page writes the Turtle only on request (issues #437, WP3)."""
 
 from streamlit.testing.v1 import AppTest

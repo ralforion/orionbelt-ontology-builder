@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The details panel's heading links to the whole value (issue #313).
 
 An annotation node draws a label cut to 30 characters so it fits on the node.

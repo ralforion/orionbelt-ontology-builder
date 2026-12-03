@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for disk-backed autosave (PR #59) and its large-file reshape.
 
 These functions live in app.py and read/write ``st.session_state``, so we drive

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Editing a restriction row in place (issue #152).
 
 Drives ``render_restriction_row`` directly: the Restrictions page's tab picker

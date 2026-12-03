@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Guards that the version is in sync across the places that declare it.
 
 A 1.9.3 release shipped with ``pyproject.toml`` at 1.9.3 but ``APP_VERSION``

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Taking the selected text away with you (issue #312).
 
 Both places the selection is reported cut it to fit: the node draws a label

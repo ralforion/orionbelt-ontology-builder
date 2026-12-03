@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Shapes generated from the model (issue #498): each axiom type, both ways."""
 
 import pytest

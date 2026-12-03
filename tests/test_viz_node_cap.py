@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The graph's node cap, and what it does to focus mode (issue #216).
 
 The cap keeps vis-network from being handed more nodes than it can draw. It used

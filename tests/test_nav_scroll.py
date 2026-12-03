@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A card opened from another page is scrolled into view, once.
 
 Search, a graph click and a quality finding's Open button all open a card

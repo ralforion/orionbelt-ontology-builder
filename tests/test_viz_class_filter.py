@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Visualization "Filter Classes" reconciliation (issues #180, #194).
 
 Adding a class or a restriction must not wipe a narrowed filter; only deleted

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """End-to-end: the Relations search box narrows the rendered rows (issue #148).
 
 Single AppTest run seeded via session_state, matching the other UI tests here.

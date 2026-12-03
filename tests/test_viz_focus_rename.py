@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Focus seeds follow an entity that is renamed (issue #275).
 
 Seeds are held as the labels the "Focus node(s)" multiselect shows, so renaming

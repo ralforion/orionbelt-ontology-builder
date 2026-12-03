@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Semantic Quality Analyzer: advisory rules over the loaded ontology.
 
 ``OntologyManager.validate()`` answers "is something broken?". These rules

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The autofit measurement and the sticky status bar must not fight (PR #309).
 
 Neither is observable outside a real browser. The status bar pins itself to the

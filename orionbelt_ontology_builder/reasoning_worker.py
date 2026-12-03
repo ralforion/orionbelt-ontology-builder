@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run one reasoning closure in its own process.
 
 Started by :func:`orionbelt_ontology_builder.reasoning.close_in_worker` as

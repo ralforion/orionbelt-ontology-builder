@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Regenerate docker/licenses/pyoxigraph-THIRD-PARTY.txt.
 
     uv run python scripts/generate_pyoxigraph_licenses.py

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Switching an entity type off sets its focus seeds aside (issue #396).
 
 They used to be deleted. The focus block prunes its seeds to what ``focus_targets``

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Streamlit entry script used by the console launcher (``cli.run``).
 
 Streamlit executes this file as ``__main__``, so it uses an absolute import of

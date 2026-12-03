@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The graph revision and the listings memoised on it (issue #437).
 
 Every change to the triples or the prefix bindings moves ``revision``; the

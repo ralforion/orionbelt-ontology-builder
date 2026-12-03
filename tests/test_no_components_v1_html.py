@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """``st.components.v1.html`` is deprecated in favour of ``st.iframe``.
 
 Streamlit logs a deprecation notice on every call, and the page shim is mounted

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """The desktop save path offered by ``ui._download_or_save``.
 
 On the desktop the helper shows a path to save to instead of a download. That

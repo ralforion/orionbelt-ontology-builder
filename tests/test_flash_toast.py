@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Edit confirmations must not shove the page around (issue #330).
 
 A flash message is drawn above the whole page body, so "Relation updated!" for

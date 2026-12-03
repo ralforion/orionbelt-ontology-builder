@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Pasting a class list into the Visualization "Filter Classes" (issue #179).
 
 The filter lists namespace-tagged display names so same-named classes from two
