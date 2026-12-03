@@ -5,8 +5,9 @@ description = "A Streamlit application for building, editing, and managing OWL o
 readme = "README.md"
 # SPDX. Business Source License 1.1 is BUSL-1.1; BSL-1.0 is the Boost Software
 # License and BSL-1.1 is not an SPDX identifier at all, so the old value named
-# nothing while looking like it named Boost.
-license = "BUSL-1.1"
+# nothing while looking like it named Boost. The expression describes the wheel,
+# and the wheel ships the logos, which are not under BUSL-1.1 (see REUSE.toml).
+license = "BUSL-1.1 AND LicenseRef-RALFORION-Logo"
 # PEP 639. Both reach the wheel as dist-info/licenses/, which is where a consumer
 # of the built artifact looks. MANIFEST.in governs the sdist only, so listing the
 # notices there alone left the wheel without them, and the licence texts inside

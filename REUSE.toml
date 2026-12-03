@@ -26,6 +26,12 @@ precedence = "override"
 SPDX-FileCopyrightText = "RALFORION d.o.o."
 SPDX-License-Identifier = "BUSL-1.1"
 
+# Third-party works, one table per work: a table gives every file it matches
+# every copyright line it lists, so two works in one table would each be
+# credited with the other's authors. A licence file that one work ships as its
+# terms sits in that work's table; a licence text two works share has a table
+# of its own, credited to the licence's author.
+
 [[annotations]]
 path = [
   "orionbelt_ontology_builder/lib/graph_viewer/vis-network.min.js",
@@ -54,55 +60,62 @@ SPDX-FileCopyrightText = "2000-2014 Dan Brickley and Libby Miller"
 SPDX-License-Identifier = "CC-BY-1.0"
 
 [[annotations]]
-path = [
-  "orionbelt_ontology_builder/samples/goodrelations.owl",
-  "orionbelt_ontology_builder/samples/pizza.owl",
-  "orionbelt_ontology_builder/licenses/CC-BY-3.0.txt",
-]
+path = "orionbelt_ontology_builder/samples/goodrelations.owl"
 precedence = "override"
-SPDX-FileCopyrightText = [
-  "Martin Hepp",
-  "Nick Drummond, Alan Rector, Matthew Horridge, Chris Wroe, Robert Stevens (University of Manchester)",
-]
+SPDX-FileCopyrightText = "Martin Hepp"
 SPDX-License-Identifier = "CC-BY-3.0"
 
 [[annotations]]
-path = [
-  "orionbelt_ontology_builder/samples/prov-o.ttl",
-  "orionbelt_ontology_builder/samples/wine.owl",
-  "orionbelt_ontology_builder/licenses/W3C-Document-License.txt",
-]
+path = "orionbelt_ontology_builder/samples/pizza.owl"
 precedence = "override"
-SPDX-FileCopyrightText = [
-  "2011-2013 W3C (MIT, ERCIM, Keio, Beihang)",
-  "2004 W3C (MIT, ERCIM, Keio)",
-]
+SPDX-FileCopyrightText = "Nick Drummond, Alan Rector, Matthew Horridge, Chris Wroe, Robert Stevens (University of Manchester)"
+SPDX-License-Identifier = "CC-BY-3.0"
+
+# The licence text GoodRelations and pizza.owl share.
+[[annotations]]
+path = "orionbelt_ontology_builder/licenses/CC-BY-3.0.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Creative Commons Corporation"
+SPDX-License-Identifier = "CC-BY-3.0"
+
 # SPDX has no identifier for the W3C Document License (2015); W3C-20150513 is
 # the W3C Software and Document License, a different text.
+[[annotations]]
+path = "orionbelt_ontology_builder/samples/prov-o.ttl"
+precedence = "override"
+SPDX-FileCopyrightText = "2011-2013 W3C (MIT, ERCIM, Keio, Beihang)"
 SPDX-License-Identifier = "LicenseRef-W3C-Document-License-2015"
 
 [[annotations]]
-path = [
-  "orionbelt_ontology_builder/samples/gist/**",
-  "orionbelt_ontology_builder/samples/gufo/**",
-]
+path = "orionbelt_ontology_builder/samples/wine.owl"
 precedence = "override"
-SPDX-FileCopyrightText = [
-  "Semantic Arts",
-  "2020 João Paulo A. Almeida, Giancarlo Guizzardi, Tiago Sales, Ricardo Falbo",
-]
+SPDX-FileCopyrightText = "2004 W3C (MIT, ERCIM, Keio)"
+SPDX-License-Identifier = "LicenseRef-W3C-Document-License-2015"
+
+# The licence text PROV-O and wine.owl share.
+[[annotations]]
+path = "orionbelt_ontology_builder/licenses/W3C-Document-License.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2015 W3C (MIT, ERCIM, Keio, Beihang)"
+SPDX-License-Identifier = "LicenseRef-W3C-Document-License-2015"
+
+[[annotations]]
+path = "orionbelt_ontology_builder/samples/gist/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Semantic Arts"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = [
-  "docker/licenses/pyoxigraph-LICENSE-APACHE.txt",
-  "docker/licenses/streamlit-Apache-2.0.txt",
-]
+path = "orionbelt_ontology_builder/samples/gufo/**"
 precedence = "override"
-SPDX-FileCopyrightText = [
-  "2018 Oxigraph developers",
-  "Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)",
-]
+SPDX-FileCopyrightText = "2020 João Paulo A. Almeida, Giancarlo Guizzardi, Tiago Sales, Ricardo Falbo"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# pyoxigraph is offered under MIT or Apache-2.0; both texts are carried.
+[[annotations]]
+path = "docker/licenses/pyoxigraph-LICENSE-APACHE.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2018 Oxigraph developers"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
@@ -110,6 +123,12 @@ path = "docker/licenses/pyoxigraph-LICENSE-MIT.txt"
 precedence = "override"
 SPDX-FileCopyrightText = "2018 Oxigraph developers"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "docker/licenses/streamlit-Apache-2.0.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)"
+SPDX-License-Identifier = "Apache-2.0"
 
 # Logos are not licensed at all: without this table the `**/*.png` rule above
 # would put them under BUSL-1.1, and so under Apache-2.0 after the Change Date.
