@@ -23,6 +23,7 @@ their sections are named as they were then.
 ### Fixed
 
 - Deleting a concept deletes its SKOS-XL label resources, unless another concept shares one (#574). They were left behind as labels of nothing.
+- **SPARQL results keep their types** (#579). The API and the MCP `sparql_query` tool returned every cell as text, so a `COUNT` came back as `"42"`. Cells are now typed JSON: numbers, booleans, `null` for unbound, full IRIs, and `{value, lang}` or `{value, datatype}` for other literals. On the SPARQL page, a column of numbers sorts as numbers, and an unbound cell reads `None` rather than looking like an empty string. The CSV download follows the SPARQL CSV results format: full IRIs instead of prefixed names, and literals without their language tags.
 
 ## [1.33.0] - 2026-11-18
 
