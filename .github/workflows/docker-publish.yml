@@ -191,9 +191,14 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ env.IMAGE }}
+          # The licence label is set here, not left to metadata-action: it copies
+          # the licence GitHub detects, and GitHub reports BUSL-1.1 as
+          # NOASSERTION. These labels go to the build as --label, which wins
+          # over the Dockerfile's LABEL of the same name.
           labels: |
             org.opencontainers.image.title=OrionBelt Ontology Builder
             org.opencontainers.image.description=A browser-based ontology workbench for building, editing, and managing OWL/SKOS ontologies.
+            org.opencontainers.image.licenses=BUSL-1.1
 
       - name: Build and push by digest
         id: build

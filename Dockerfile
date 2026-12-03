@@ -10,6 +10,9 @@ FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 FROM python:3.14-slim
 
+# Also set by docker-publish.yml; here for images built without it (local builds).
+LABEL org.opencontainers.image.licenses="BUSL-1.1"
+
 COPY --from=uv /uv /uvx /bin/
 
 # Streamlit / runtime defaults

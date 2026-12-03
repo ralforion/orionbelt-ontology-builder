@@ -793,11 +793,15 @@ does not work.
 
 ## License
 
-Copyright 2025–2026 [RALFORION d.o.o.](https://ralforion.com)
+Copyright 2025-2026 [RALFORION d.o.o.](https://ralforion.com)
 
 Licensed under the [Business Source License 1.1](LICENSE). The Licensed Work will convert to Apache License 2.0 on 2030-03-30.
 
-By contributing to this project, you agree to the [Contributor License Agreement](CLA.md).
+Third-party works redistributed with the Ontology Builder, and their terms, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
+
+For commercial licensing inquiries, contact: licensing@ralforion.com
 
 ---
 
@@ -808,6 +812,6 @@ By contributing to this project, you agree to the [Contributor License Agreement
 </p>
 
 <p align="center">
-  <sub>Copyright © 2026 RALFORION d.o.o.</sub><br>
+  <sub>Copyright © 2025-2026 RALFORION d.o.o.</sub><br>
   <sub>OrionBelt® is a registered trademark of RALFORION d.o.o.</sub>
 </p>

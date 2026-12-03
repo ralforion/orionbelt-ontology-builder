@@ -7,6 +7,16 @@ their sections are named as they were then.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The Docker image declares its license** (#581). Its `org.opencontainers.image.licenses` label read `NOASSERTION`: the publish workflow copied the license GitHub detects, and GitHub does not recognize BUSL-1.1. The workflow and the Dockerfile now set `BUSL-1.1`, so a locally built image carries it too.
+- The Docker image no longer carries a second copy of five sample ontologies (#581). A top-level `samples/` folder from before the app became a package was still in the repository, read by nothing, and copied into the image as `/app/samples`. The app reads the package's own copies, which are unchanged.
+
+### Docs
+
+- **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The parameters (Additional Use Grant, Change Date 2030-03-30, Change License) are unchanged.
+- **CONTRIBUTING.md explains the Contributor License Agreement, the development setup and what a pull request needs** (#581). The README's License section names the commercial licensing contact and links the third-party notices, and the copyright years read 2025-2026 throughout, as in LICENSE.
+
 ## [1.34.0] - 2026-12-03
 
 SKOS-XL labels are editable now: write them on a concept, and convert a whole vocabulary between plain SKOS and SKOS-XL. SPARQL results keep their types, so an agent reads a count as a number.
