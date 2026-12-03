@@ -522,11 +522,21 @@ def _render_select_result(result: sparql.QueryResult) -> None:
         return
     # pd.array gives each column a nullable type, so a column of numbers stays
     # numeric with an unbound cell in it rather than turning into floats.
+    frame = pd.DataFrame(
+        {name: pd.array(cells) for name, cells in result.table.items()}
+    )
+    # A number column's own format rounds, to four decimals and a large whole
+    # number by a few units. "%s" shows each number as JavaScript writes it,
+    # which for the numbers the table lets through is the value itself.
+    exact = st.column_config.NumberColumn(format="%s")
     with sized_table():
         st.dataframe(
-            pd.DataFrame(
-                {name: pd.array(cells) for name, cells in result.table.items()}
-            ),
+            frame,
+            column_config={
+                name: exact
+                for name in frame.columns
+                if pd.api.types.is_numeric_dtype(frame[name])
+            },
             use_container_width=True,
             hide_index=True,
         )

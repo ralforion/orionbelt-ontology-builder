@@ -444,11 +444,13 @@ def format_term(term: Node | None, prefixes: list[tuple[str, str]]) -> str:
     return "" if term is None else str(term)
 
 
-#: A whole number this large does not fit a numeric table column (64 bits).
-_TABLE_INT_LIMIT = 2**63
-#: Every whole number up to this size, inclusive, is a float exactly. A column
-#: that also holds fractions turns its whole numbers into floats.
-_FLOAT_EXACT_INT = 2**53
+#: The largest number a numeric table column shows: JavaScript's largest safe
+#: integer. Streamlit's renderer refuses a whole number past it, and every
+#: float past it is a whole number. It also keeps a column that holds
+#: fractions, and so becomes floats, from rounding its whole numbers. Below
+#: it, the page shows each number as JavaScript writes it, which for the
+#: values :func:`term_number` returns is the number exactly.
+_TABLE_NUMBER_LIMIT = 2**53 - 1
 
 
 def _well_typed(term: Literal) -> bool:
@@ -493,16 +495,11 @@ def _numeric_column(
     cells: list[Node | None], numbers: list[int | float | None]
 ) -> bool:
     """Whether a column can be shown as numbers without changing one: each
-    bound cell is a number, and the column's type holds every one exactly (64
-    bits for whole numbers alone, a float for each once the column also holds
-    a fraction)."""
+    bound cell is a number, none past :data:`_TABLE_NUMBER_LIMIT`."""
     values = [n for term, n in zip(cells, numbers, strict=True) if term is not None]
-    if not values or None in values:
-        return False
-    whole = [n for n in values if type(n) is int]
-    if len(whole) == len(values):
-        return all(abs(n) < _TABLE_INT_LIMIT for n in whole)
-    return all(abs(n) <= _FLOAT_EXACT_INT for n in whole)
+    return bool(values) and all(
+        n is not None and abs(n) <= _TABLE_NUMBER_LIMIT for n in values
+    )
 
 
 def json_cell(term: Node | None) -> Any:

@@ -241,6 +241,29 @@ def test_the_property_path_examples_reach_past_one_step():
     assert reachable == {("A", "B"), ("A", "C"), ("B", "C")}
 
 
+def test_number_columns_show_each_number_as_it_is(monkeypatch):
+    """A number column's own format rounds 52.520008 to 52.52 and shows
+    9007199254740991 as ...990, so the page gives its number columns "%s",
+    which writes each number as JavaScript does. Text columns keep theirs."""
+    from rdflib import Graph
+
+    from orionbelt_ontology_builder import sparql
+    from orionbelt_ontology_builder.views import sparql as page
+
+    shown: dict = {}
+    monkeypatch.setattr(
+        page.st, "dataframe", lambda data, **kw: shown.update(data=data, **kw)
+    )
+    result = sparql.run_query(
+        Graph(),
+        'SELECT ?n ?t WHERE { VALUES (?n ?t) { (52.520008 "a") (9007199254740991 "b") } }',
+    )
+    page._render_select_result(result)
+    assert shown["data"]["n"].tolist() == [52.520008, 9007199254740991]
+    assert list(shown["column_config"]) == ["n"]
+    assert shown["column_config"]["n"]["type_config"]["format"] == "%s"
+
+
 def test_a_timed_out_query_does_not_claim_it_matched_nothing(monkeypatch):
     """A query stopped by the deadline produced no rows *yet*. Reporting that
     as an empty answer states the opposite of what happened."""

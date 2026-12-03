@@ -442,7 +442,7 @@ def test_a_column_that_is_not_all_numbers_stays_text(om):
         "ORDER BY ?v",
     )
     assert sparql.table_columns(result) == {"v": ["5", str(2**70)]}, (
-        "a whole number past 64 bits is shown, not rounded"
+        "a whole number the table cannot show is shown as text"
     )
     mixed = sparql.run_query(
         om.graph, "SELECT ?v WHERE { ?s <http://example.org/v> ?v } ORDER BY ?s"
@@ -454,18 +454,22 @@ def _table(query):
     return sparql.table_columns(sparql.run_query(Graph(), query))
 
 
-def test_a_column_is_numeric_only_if_no_number_in_it_changes():
-    """A whole number alone keeps 64 bits, but beside a fraction the column
-    becomes floats, which hold whole numbers exactly only up to 2**53."""
-    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740993 } }") == {
-        "v": [9007199254740993]
-    }
-    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740992 2.5 } }") == {
-        "v": [9007199254740992, 2.5]
-    }
-    assert _table("SELECT ?v WHERE { VALUES ?v { 9007199254740993 2.5 } }") == {
-        "v": ["9007199254740993", "2.5"]
-    }
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        ("9007199254740991 -9007199254740991", [9007199254740991, -9007199254740991]),
+        ("9007199254740991 2.5", [9007199254740991, 2.5]),
+        # Streamlit's renderer refuses a whole number past 2**53 - 1, and a
+        # float column would round one.
+        ("9007199254740992", ["9007199254740992"]),
+        ("-9007199254740993", ["-9007199254740993"]),
+        ("9007199254740993 2.5", ["9007199254740993", "2.5"]),
+        # Every double this large is a whole number.
+        ("1e20 2.5", ["1e+20", "2.5"]),
+    ],
+)
+def test_a_column_is_numeric_only_if_the_table_shows_every_number(values, expected):
+    assert _table(f"SELECT ?v WHERE {{ VALUES ?v {{ {values} }} }}") == {"v": expected}
 
 
 @pytest.mark.parametrize(
