@@ -74,10 +74,37 @@ def test_the_grant_says_when_a_commercial_license_is_needed():
     assert "PROVIDED THAT you may" not in text
     readme = (_LICENSE.parent / "README.md").read_text(encoding="utf-8")
     assert (
-        "Providing it to others as part of a commercial product or service, "
-        "including running it behind the scenes, requires a commercial license "
-        "from RALFORION."
+        "Using it in production as part of a commercial product or service for "
+        "others, including running it behind the scenes, requires a commercial "
+        "license from RALFORION."
     ) in readme
+
+
+def test_only_production_use_needs_the_commercial_license():
+    """A Commercial Offering also covers products that ship copies. Saying
+    that the offering needs a license read as restricting redistribution, which
+    the BUSL grants unconditionally and Covenant 2 forbids an Additional Use
+    Grant to narrow. The requirement is on production use."""
+    text = _LICENSE.read_text()
+    assert (
+        "                      Production use of the Licensed Work as part of a\n"
+        "                      Commercial Offering requires a commercial license\n"
+    ) in text
+    assert "A Commercial Offering requires" not in text
+
+
+def test_running_it_for_customers_is_not_a_deliverable():
+    """A paid endpoint that runs the builder and returns the generated files
+    delivers only files, so the deliverables exception alone would have covered
+    it. The exception holds only while the recipients do not use the Licensed
+    Work themselves, as the professional-services exception already said."""
+    text = _LICENSE.read_text()
+    assert (
+        "                          Work is not part of the delivery and the\n"
+        "                          recipients do not use it themselves, for\n"
+        "                          example by submitting requests or input for\n"
+        "                          it to process;\n"
+    ) in text
 
 
 def test_the_reuse_copy_is_the_licence():

@@ -29,7 +29,10 @@ Additional Use Grant: You may make production use of the Licensed Work,
                       (b) delivering what You create with the Licensed
                           Work, such as ontologies, semantic models,
                           queries, reports or data, when the Licensed
-                          Work itself is not part of the delivery;
+                          Work is not part of the delivery and the
+                          recipients do not use it themselves, for
+                          example by submitting requests or input for
+                          it to process;
                       (c) professional services, such as installation,
                           configuration, modeling, training or support,
                           for a third party's own use of the Licensed
@@ -43,8 +46,9 @@ Additional Use Grant: You may make production use of the Licensed Work,
                           computing, on which a third party runs its
                           own copy of the Licensed Work.
 
-                      A Commercial Offering requires a commercial
-                      license from the Licensor. Contact
+                      Production use of the Licensed Work as part of a
+                      Commercial Offering requires a commercial license
+                      from the Licensor. Contact
                       licensing@ralforion.com.
 Change Date:          Four years from the date the Licensed Work version
                       is first publicly released.
