@@ -813,5 +813,5 @@ For commercial licensing inquiries, contact: licensing@ralforion.com
 
 <p align="center">
   <sub>Copyright © 2025-2026 RALFORION d.o.o.</sub><br>
-  <sub>OrionBelt® is a registered trademark of RALFORION d.o.o.</sub>
+  <sub>OrionBelt® is a trademark registered in the European Union (EUTM 019338987), owned by Ralf Becher and RALFORION d.o.o.</sub>
 </p>

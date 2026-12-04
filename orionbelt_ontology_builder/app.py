@@ -708,9 +708,10 @@ def _run():
     # fresh session lands on Import / Export, so a Dashboard-only intro would be
     # seen by returning users and missed by the newcomers it is written for.
     if _ontology_is_empty(st.session_state.ontology):
-        # ® to match the trademark notice in the README; this is the one place
-        # in the UI that prints the full product name.
-        st.title("OrionBelt® Ontology Builder")
+        # No ®: the mark is registered in the EU only, and the hosted app is
+        # reachable everywhere. The README's notice carries the ® together with
+        # where it is registered and by whom; a title has no room for that.
+        st.title("OrionBelt Ontology Builder")
         st.markdown(
             "### Build and explore OWL ontologies in your browser\n\n"
             "Create, visualize and validate ontologies without installing "
