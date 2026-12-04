@@ -55,6 +55,31 @@ def test_the_readme_promises_what_the_licence_says():
     assert "will convert to Apache License 2.0 on" not in readme
 
 
+def test_the_grant_says_when_a_commercial_license_is_needed():
+    """It said only that OrionBelt may not be embedded in a commercial product
+    or service, which left both words open. It now defines a Commercial
+    Offering and what is not one, and it limits the production-use grant
+    rather than the rights the licence itself grants, as the BUSL's covenants
+    require."""
+    text = _LICENSE.read_text()
+    assert (
+        "Additional Use Grant: You may make production use of the Licensed Work,\n"
+        "                      provided Your use does not include offering,\n"
+    ) in text
+    assert (
+        '                      A "Commercial Offering" is a product or service\n'
+        in text
+    )
+    assert "                      These are not Commercial Offerings:\n" in text
+    assert "PROVIDED THAT you may" not in text
+    readme = (_LICENSE.parent / "README.md").read_text(encoding="utf-8")
+    assert (
+        "Providing it to others as part of a commercial product or service, "
+        "including running it behind the scenes, requires a commercial license "
+        "from RALFORION."
+    ) in readme
+
+
 def test_the_reuse_copy_is_the_licence():
     """REUSE wants the text under LICENSES/. It is the filled-in LICENSE, not
     SPDX's blank BUSL-1.1, which has no Parameters block and so no terms."""
