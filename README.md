@@ -795,7 +795,7 @@ does not work.
 
 Copyright 2025-2026 [RALFORION d.o.o.](https://ralforion.com)
 
-Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). You may use it for free, including in production and inside your company. Using it in production as part of a commercial product or service for others, including running it behind the scenes, requires a commercial license from RALFORION. Deliverables you make with it, and services that help a client run it themselves, stay free. Each version converts to the Apache License 2.0 four years after its first public release; versions up to 1.34.0, released with a fixed Change Date, convert on 2030-03-30 at the latest.
+Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). You may use it for free, including in production and inside your company. Using it in production as part of a commercial product or service for others, including running it behind the scenes, requires a commercial license from RALFORION. Deliverables you make with it, such as ontologies, queries or reports, stay free when the Ontology Builder is not part of the delivery, the recipients do not use it themselves, for example by submitting requests or input for it to process, and the delivery is not made as part of an ongoing service, such as a subscription, data feed or API, that runs the Ontology Builder to produce it. Services that help a client run it themselves stay free too. Each version converts to the Apache License 2.0 four years after its first public release; versions up to 1.34.0, released with a fixed Change Date, convert on 2030-03-30 at the latest.
 
 Third-party works redistributed with the Ontology Builder, and their terms, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
