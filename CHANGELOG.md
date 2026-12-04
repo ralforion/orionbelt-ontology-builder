@@ -12,6 +12,10 @@ their sections are named as they were then.
 - **Every file states its license and copyright, in the form the REUSE specification sets out** (#582). Code files carry an SPDX header, `REUSE.toml` covers the rest (data, docs, images), and `LICENSES/` holds each license text they name. Third-party files are labelled with their own licenses, as THIRD_PARTY_NOTICES.md lists them, and a test holds the two together. CI runs `reuse lint`, so a new file without that information fails the build. The sdist carries `REUSE.toml` and `LICENSES/`.
 - **The OrionBelt and RALFORION logos are marked as not licensed** (#582). The two OrionBelt logos, the RALFORION logo and the favicon are all rights reserved under `LicenseRef-RALFORION-Logo`, rather than falling under BUSL-1.1 and converting to Apache-2.0 at the Change Date. The text allows keeping them, unmodified, in copies of the repository, the packages and the image. The wheel carries it next to LICENSE, and its license expression names it: `BUSL-1.1 AND LicenseRef-RALFORION-Logo`.
 
+### Changed
+
+- **Each version converts to the Apache License 2.0 four years after its release** (#585). The LICENSE's Change Date was a fixed 2030-03-30 for all versions, so every release converted on that day: one made in 2029 after a few months, and one made after that date on the day it came out. It now reads "Four years from the date the Licensed Work version is first publicly released", the longest the Business Source License allows, the same for every release. Versions up to 1.34.0 keep the terms they were released under and convert on 2030-03-30 at the latest. The README says the same.
+
 ### Fixed
 
 - **The Docker image declares its license** (#581). Its `org.opencontainers.image.licenses` label read `NOASSERTION`: the publish workflow copied the license GitHub detects, and GitHub does not recognize BUSL-1.1. The workflow and the Dockerfile now set `BUSL-1.1`, so a locally built image carries it too.
@@ -20,7 +24,7 @@ their sections are named as they were then.
 
 ### Docs
 
-- **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The parameters (Additional Use Grant, Change Date 2030-03-30, Change License) are unchanged.
+- **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The Additional Use Grant and the Change License are unchanged.
 - **CONTRIBUTING.md explains the Contributor License Agreement, the development setup and what a pull request needs** (#581). The README's License section names the commercial licensing contact and links the third-party notices, and the copyright years read 2025-2026 throughout, as in LICENSE.
 - THIRD_PARTY_NOTICES.md names the four logo files the wheel and the image ship, and the terms they are under (#583). A test checks it against REUSE.toml, so a logo added there is named here too.
 
