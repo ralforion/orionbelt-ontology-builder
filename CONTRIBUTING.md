@@ -11,6 +11,14 @@ short: you keep the copyright in your work, and you grant RALFORION d.o.o. the r
 relicense it, including under the Business Source License, Apache License 2.0 or a commercial
 license. If your employer has rights to what you write, make sure you are allowed to contribute it.
 
+Pull requests are also signed explicitly. The CLA Assistant bot identifies the contributors from a
+pull request's commits, not only whoever opened it, and posts one comment listing those who have not
+signed yet, with a link to sign. Each signs once with their GitHub account, and that signature
+covers their later pull requests to all OrionBelt repositories until the CLA text changes. A pull
+request can be merged only when the CLA check passes, that is, when every contributor the bot
+identifies has signed. A contribution made outside a pull request, such as a patch in an issue or by
+email, is taken only after you have signed through CLA Assistant or confirmed the CLA in writing.
+
 ## Before you start
 
 For anything bigger than a small fix, open an issue first and describe what you want to change,

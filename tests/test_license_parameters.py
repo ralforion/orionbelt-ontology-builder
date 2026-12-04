@@ -100,11 +100,32 @@ def test_running_it_for_customers_is_not_a_deliverable():
     Work themselves, as the professional-services exception already said."""
     text = _LICENSE.read_text()
     assert (
-        "                          Work is not part of the delivery and the\n"
+        "                          Work is not part of the delivery, the\n"
         "                          recipients do not use it themselves, for\n"
         "                          example by submitting requests or input for\n"
-        "                          it to process;\n"
+        "                          it to process, and the delivery is not made\n"
     ) in text
+
+
+def test_a_service_that_pushes_its_output_is_not_a_deliverable():
+    """A subscription that runs the builder on a schedule and sends its
+    customers the files sends no requests to it and hands over only output, so
+    the first two conditions of the deliverables exception left it free,
+    although the grant counts a service delivered by running the Licensed Work
+    as a Commercial Offering. A one-off deliverable stays free."""
+    text = _LICENSE.read_text()
+    assert (
+        "                          it to process, and the delivery is not made\n"
+        "                          as part of an ongoing service, such as a\n"
+        "                          subscription, data feed or API, that runs\n"
+        "                          the Licensed Work to produce it;\n"
+    ) in text
+    readme = (_LICENSE.parent / "README.md").read_text(encoding="utf-8")
+    assert (
+        "and the delivery is not made as part of an ongoing service, such as a "
+        "subscription, data feed or API, that runs the Ontology Builder to "
+        "produce it."
+    ) in readme
 
 
 def test_the_reuse_copy_is_the_licence():
