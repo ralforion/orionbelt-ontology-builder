@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+
 # A small SKOS vocabulary that exercises the parts of the standard a starter
 # template has no room for: poly-hierarchy, membership of two schemes, labels
 # in several languages, hidden labels for known misspellings, notations, and

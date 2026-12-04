@@ -245,10 +245,14 @@ def test_the_project_declares_the_right_spdx_licence(wheel_names, tmp_path_facto
         meta = zf.read(
             next(n for n in zf.namelist() if n.endswith("METADATA"))
         ).decode()
-    # The logos ship in the wheel and are not BUSL-1.1, and the expression
-    # describes the archive, so it names their terms too.
-    assert "License-Expression: BUSL-1.1 AND LicenseRef-RALFORION-Logo\n" in meta, (
-        "the wheel does not declare BUSL-1.1 and the logo terms as an SPDX expression"
+    # Our own files under other terms ship in the wheel too (the quality
+    # policy, two SKOS samples, the logos), and the expression describes the
+    # archive, so it names their terms as well.
+    assert (
+        "License-Expression: BUSL-1.1 AND Apache-2.0 AND CC-BY-4.0 "
+        "AND LicenseRef-RALFORION-Logo\n"
+    ) in meta, (
+        "the wheel's SPDX expression does not name every licence of our own files"
     )
     assert "Classifier: License ::" not in meta, (
         "a License classifier alongside a PEP 639 expression is rejected by PyPI"
@@ -262,6 +266,44 @@ def test_the_notices_reach_the_wheel(wheel_names):
     assert any(n.endswith("THIRD_PARTY_NOTICES.md") for n in wheel_names), (
         "THIRD_PARTY_NOTICES.md is not in the wheel"
     )
+
+
+#: Our own files licensed for reuse in other work, by path from the repository
+#: root, with the SPDX identifier their header states.
+REUSABLE = {
+    "orionbelt_ontology_builder/shapes/quality-policy.ttl": "Apache-2.0",
+    "orionbelt_ontology_builder/samples/skos-showcase.ttl": "CC-BY-4.0",
+    "orionbelt_ontology_builder/samples/geography-thesaurus.ttl": "CC-BY-4.0",
+}
+
+
+def test_the_files_meant_for_reuse_carry_their_own_licence(reuse_report):
+    """The quality policy runs in any SHACL engine and the two SKOS samples are
+    the ones to copy from, so they are licensed for that: the header in each
+    file states it, where a copy taken out of the repository keeps it."""
+    for path, spdx in REUSABLE.items():
+        assert reuse_report.get(path) == ({spdx}, {"RALFORION d.o.o."}), (
+            f"REUSE gives {path} {reuse_report.get(path)}, not {spdx}"
+        )
+        head = (REPO / path).read_text(encoding="utf-8").splitlines()[:3]
+        # In two parts, so that `reuse lint` does not read it as this file's tag.
+        tag = "SPDX-License-" + f"Identifier: {spdx}"
+        assert f"# {tag}" in head, f"{path} has no header"
+
+
+def test_the_notices_and_the_readme_name_the_files_meant_for_reuse():
+    notices = NOTICES.read_text(encoding="utf-8")
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    for path in REUSABLE:
+        assert f"`{path}`" in notices, f"the notices do not name {path}"
+        assert f"({path})" in readme, f"the README does not link {path}"
+
+
+def test_the_texts_for_the_files_meant_for_reuse_reach_the_wheel(wheel_names):
+    for spdx in set(REUSABLE.values()):
+        assert any(n.endswith(f"licenses/LICENSES/{spdx}.txt") for n in wheel_names), (
+            f"the {spdx} text is not in the wheel"
+        )
 
 
 def test_the_logo_terms_reach_the_wheel(wheel_names):
