@@ -6,8 +6,8 @@
 
 The Licensed Work used to name a version ("OrionBelt Ontology Builder 0.8"),
 which nothing bumped, so the licence named a release from long before the code
-it shipped with. The Change Date here is a single fixed date rather than one per
-version, so the licence covers every version and says so instead of pinning one.
+it shipped with. It covers every version now, and the Change Date counts from
+each version's own release, so no release has a date to edit either.
 """
 
 import re
@@ -31,10 +31,28 @@ def test_the_copyright_runs_from_the_first_year():
     )
 
 
-def test_the_conversion_parameters_are_still_there():
+def test_each_version_converts_four_years_after_its_release():
+    """A fixed date converted every version on the same day, so a release made
+    shortly before it was open after a few months. Four years is the longest
+    the Business Source License allows."""
     text = _LICENSE.read_text()
-    assert "Change Date:          2030-03-30" in text
+    assert (
+        "Change Date:          Four years from the date the Licensed Work version\n"
+        "                      is first publicly released.\n"
+    ) in text
     assert "Change License:       Apache License, Version 2.0" in text
+
+
+def test_the_readme_promises_what_the_licence_says():
+    """The README is what most people read. Versions up to 1.34.0 were released
+    under the fixed 2030-03-30, and keep it as their latest date."""
+    readme = (_LICENSE.parent / "README.md").read_text(encoding="utf-8")
+    assert (
+        "Each version converts to the Apache License 2.0 four years after its "
+        "first public release; versions up to 1.34.0, released with a fixed "
+        "Change Date, convert on 2030-03-30 at the latest."
+    ) in readme
+    assert "will convert to Apache License 2.0 on" not in readme
 
 
 def test_the_reuse_copy_is_the_licence():
