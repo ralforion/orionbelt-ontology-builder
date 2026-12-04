@@ -26,6 +26,7 @@ their sections are named as they were then.
 
 ### Docs
 
+- **The README links the licensing FAQ and the trademark policy** (#591). The FAQ on ralforion.com explains with examples what needs a commercial license; the policy says how the OrionBelt and RALFORION names and logos may be used. `LICENSES/LicenseRef-RALFORION-Logo.txt` is the text every OrionBelt repository carries, which also names the logos in the packages and images built from the repository.
 - **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The parameters are unchanged by it; the Change Date and the Additional Use Grant change in #585 and #586.
 - **CONTRIBUTING.md explains the Contributor License Agreement, the development setup and what a pull request needs** (#581). The README's License section names the commercial licensing contact and links the third-party notices, and the copyright years read 2025-2026 throughout, as in LICENSE.
 - THIRD_PARTY_NOTICES.md names the four logo files the wheel and the image ship, and the terms they are under (#583). A test checks it against REUSE.toml, so a logo added there is named here too.

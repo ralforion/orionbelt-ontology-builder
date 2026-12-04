@@ -803,6 +803,8 @@ Three files meant to be copied into other work are licensed permissively: the SH
 
 By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
+The [licensing FAQ](https://ralforion.com/licensing.html) explains with examples what needs a commercial license, and the [trademark policy](https://ralforion.com/trademarks.html) how the OrionBelt and RALFORION names and logos may be used.
+
 For commercial licensing inquiries, contact: licensing@ralforion.com
 
 ---
