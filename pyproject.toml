@@ -6,16 +6,20 @@ readme = "README.md"
 # SPDX. Business Source License 1.1 is BUSL-1.1; BSL-1.0 is the Boost Software
 # License and BSL-1.1 is not an SPDX identifier at all, so the old value named
 # nothing while looking like it named Boost. The expression describes the wheel,
-# and the wheel ships the logos, which are not under BUSL-1.1 (see REUSE.toml).
-license = "BUSL-1.1 AND LicenseRef-RALFORION-Logo"
+# and the wheel ships our own files that are not under BUSL-1.1 (see REUSE.toml):
+# the quality policy (Apache-2.0), two SKOS samples (CC-BY-4.0) and the logos.
+license = "BUSL-1.1 AND Apache-2.0 AND CC-BY-4.0 AND LicenseRef-RALFORION-Logo"
 # PEP 639. Both reach the wheel as dist-info/licenses/, which is where a consumer
 # of the built artifact looks. MANIFEST.in governs the sdist only, so listing the
 # notices there alone left the wheel without them, and the licence texts inside
-# the package pointing at a file that was not in it. The logo terms come along
-# because the wheel ships the logos, and they are not under BUSL-1.1.
+# the package pointing at a file that was not in it. The other texts come along
+# because the wheel ships our own files under them: the logos, the quality
+# policy and two SKOS samples.
 license-files = [
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
+    "LICENSES/Apache-2.0.txt",
+    "LICENSES/CC-BY-4.0.txt",
     "LICENSES/LicenseRef-RALFORION-Logo.txt",
 ]
 requires-python = ">=3.12"

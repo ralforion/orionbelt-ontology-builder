@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # OrionBelt quality policy, as SHACL.
 #
 # The SHACL form of three of the app's quality rules, so the same checks can

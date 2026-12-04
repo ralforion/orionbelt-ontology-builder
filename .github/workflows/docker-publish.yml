@@ -198,7 +198,7 @@ jobs:
           labels: |
             org.opencontainers.image.title=OrionBelt Ontology Builder
             org.opencontainers.image.description=A browser-based ontology workbench for building, editing, and managing OWL/SKOS ontologies.
-            org.opencontainers.image.licenses=BUSL-1.1
+            org.opencontainers.image.licenses=BUSL-1.1 AND Apache-2.0 AND CC-BY-4.0
 
       - name: Build and push by digest
         id: build

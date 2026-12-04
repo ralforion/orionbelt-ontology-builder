@@ -799,6 +799,8 @@ Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). Yo
 
 Third-party works redistributed with the Ontology Builder, and their terms, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+Three files meant to be copied into other work are licensed permissively: the SHACL quality policy [`quality-policy.ttl`](orionbelt_ontology_builder/shapes/quality-policy.ttl) under the [Apache License 2.0](LICENSES/Apache-2.0.txt), and the SKOS samples [`skos-showcase.ttl`](orionbelt_ontology_builder/samples/skos-showcase.ttl) and [`geography-thesaurus.ttl`](orionbelt_ontology_builder/samples/geography-thesaurus.ttl) under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Each file says so in its header.
+
 By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
 For commercial licensing inquiries, contact: licensing@ralforion.com

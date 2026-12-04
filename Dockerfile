@@ -15,7 +15,7 @@ FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 FROM python:3.14-slim
 
 # Also set by docker-publish.yml; here for images built without it (local builds).
-LABEL org.opencontainers.image.licenses="BUSL-1.1"
+LABEL org.opencontainers.image.licenses="BUSL-1.1 AND Apache-2.0 AND CC-BY-4.0"
 
 COPY --from=uv /uv /uvx /bin/
 

@@ -67,6 +67,18 @@ their own metadata, and gist and gUFO ship their licence text alongside the data
 
 Verified 2026-08-29.
 
+## Our own files under other licences
+
+Three files of our own are meant to be copied into other people's work, so they are not under
+the Business Source License. Each says so in its SPDX header, and the wheel carries both texts
+next to LICENSE.
+
+| File | Licence | Text |
+|---|---|---|
+| `orionbelt_ontology_builder/shapes/quality-policy.ttl` | Apache-2.0 | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| `orionbelt_ontology_builder/samples/skos-showcase.ttl` | CC BY 4.0 | [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt) |
+| `orionbelt_ontology_builder/samples/geography-thesaurus.ttl` | CC BY 4.0 | [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt) |
+
 ## Logos
 
 The wheel and the container image also ship our own logos. They are not third-party works, but
