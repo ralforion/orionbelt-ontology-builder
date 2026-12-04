@@ -15,6 +15,7 @@ their sections are named as they were then.
 ### Changed
 
 - **Each version converts to the Apache License 2.0 four years after its release** (#585). The LICENSE's Change Date was a fixed 2030-03-30 for all versions, so every release converted on that day: one made in 2029 after a few months, and one made after that date on the day it came out. It now reads "Four years from the date the Licensed Work version is first publicly released", the longest the Business Source License allows, the same for every release. Versions up to 1.34.0 keep the terms they were released under and convert on 2030-03-30 at the latest. The README says the same.
+- **The Additional Use Grant says when a commercial license is needed** (#586). It said only that OrionBelt may not be embedded in a commercial product or provided as part of a commercial service. It now defines a Commercial Offering: a product or service provided to third parties in a commercial activity, paid or free, that includes the Ontology Builder, needs it to operate, or runs on it, even behind the scenes. Five things are listed as not being one: internal use (including affiliates and contractors), delivering what you create with it (ontologies, models, reports) as long as the recipients don't use it themselves, professional services for a client's own use, products that only connect to a copy the customer runs, and infrastructure. Only production use as part of a Commercial Offering needs a commercial license: the grant limits production use and leaves copying, modifying and redistributing as the license grants them, as its covenants require. The README's License section says the same in three sentences. Versions already released keep the grant they were released with.
 
 ### Fixed
 
@@ -24,7 +25,7 @@ their sections are named as they were then.
 
 ### Docs
 
-- **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The Additional Use Grant and the Change License are unchanged.
+- **LICENSE carries the standard Business Source License 1.1 text** (#581). It ended with a pointer to the licensor covenants in MariaDB's trademark policy; it now ends with the "Covenants of Licensor" section, as the SPDX reference text does. The parameters are unchanged by it; the Change Date and the Additional Use Grant change in #585 and #586.
 - **CONTRIBUTING.md explains the Contributor License Agreement, the development setup and what a pull request needs** (#581). The README's License section names the commercial licensing contact and links the third-party notices, and the copyright years read 2025-2026 throughout, as in LICENSE.
 - THIRD_PARTY_NOTICES.md names the four logo files the wheel and the image ship, and the terms they are under (#583). A test checks it against REUSE.toml, so a logo added there is named here too.
 

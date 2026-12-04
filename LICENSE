@@ -5,13 +5,51 @@ Parameters
 Licensor:             RALFORION d.o.o.
 Licensed Work:        OrionBelt Ontology Builder, all versions
                       The Licensed Work is (c) 2025-2026 RALFORION d.o.o.
-Additional Use Grant: You may use the Licensed Work for any purpose,
-                      including production use, PROVIDED THAT you may
-                      not embed OrionBelt in a commercial product or
-                      provide it as part of a commercial service
-                      without purchasing a commercial license from
-                      the Licensor. Contact licensing@ralforion.com
-                      for commercial licensing inquiries.
+Additional Use Grant: You may make production use of the Licensed Work,
+                      provided Your use does not include offering,
+                      operating or using the Licensed Work as part of a
+                      Commercial Offering. For purposes of this license:
+
+                      A "Commercial Offering" is a product or service
+                      provided to third parties as part of a commercial
+                      activity, whether or not they pay for it
+                      separately, that includes the Licensed Work in
+                      whole or in part, requires it in order to
+                      operate, or is delivered to them by running the
+                      Licensed Work, directly or behind the scenes.
+
+                      "Third parties" are all persons other than You,
+                      Your affiliates under common control, and the
+                      employees and contractors acting for either.
+
+                      These are not Commercial Offerings:
+                      (a) use for the internal purposes of You and Your
+                          affiliates, where no third party receives a
+                          product or service described above;
+                      (b) delivering what You create with the Licensed
+                          Work, such as ontologies, semantic models,
+                          queries, reports or data, when the Licensed
+                          Work is not part of the delivery and the
+                          recipients do not use it themselves, for
+                          example by submitting requests or input for
+                          it to process;
+                      (c) professional services, such as installation,
+                          configuration, modeling, training or support,
+                          for a third party's own use of the Licensed
+                          Work, unless You host or operate the Licensed
+                          Work for that third party;
+                      (d) a product or service that connects to a copy
+                          of the Licensed Work which the third party
+                          runs itself, and that does not require the
+                          Licensed Work in order to operate; and
+                      (e) infrastructure, such as servers or cloud
+                          computing, on which a third party runs its
+                          own copy of the Licensed Work.
+
+                      Production use of the Licensed Work as part of a
+                      Commercial Offering requires a commercial license
+                      from the Licensor. Contact
+                      licensing@ralforion.com.
 Change Date:          Four years from the date the Licensed Work version
                       is first publicly released.
 Change License:       Apache License, Version 2.0
