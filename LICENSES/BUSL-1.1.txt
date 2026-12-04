@@ -29,10 +29,13 @@ Additional Use Grant: You may make production use of the Licensed Work,
                       (b) delivering what You create with the Licensed
                           Work, such as ontologies, semantic models,
                           queries, reports or data, when the Licensed
-                          Work is not part of the delivery and the
+                          Work is not part of the delivery, the
                           recipients do not use it themselves, for
                           example by submitting requests or input for
-                          it to process;
+                          it to process, and the delivery is not made
+                          as part of an ongoing service, such as a
+                          subscription, data feed or API, that runs
+                          the Licensed Work to produce it;
                       (c) professional services, such as installation,
                           configuration, modeling, training or support,
                           for a third party's own use of the Licensed
