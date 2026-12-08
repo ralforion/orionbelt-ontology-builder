@@ -107,7 +107,7 @@ dev = [
     # detect file encodings with, without which it stops before reading anything
     # wherever libmagic is missing (macOS). GPL-3.0-or-later, a dev tool only:
     # it reaches neither the wheel's dependencies nor the image.
-    "reuse[charset-normalizer]==6.2.0",
+    "reuse[charset-normalizer]==6.3.0",
 ]
 
 [project.urls]
