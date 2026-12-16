@@ -101,7 +101,7 @@ dev = [
     "orionbelt-ontology-builder[api]",
     "pytest>=7.0",
     "pytest-cov>=4.0",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "mypy==2.4.1",
     # `reuse lint` in CI (REUSE.toml, LICENSES/). The extra gives it a module to
     # detect file encodings with, without which it stops before reading anything
